@@ -25,17 +25,17 @@ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,80),new THREE.MeshStanda
 const stageGrid=new THREE.GridHelper(8,32,'#344044','#283236');stageGrid.position.y=.008;stageGrid.material.transparent=true;stageGrid.material.opacity=.31;scene.add(stageGrid);
 let robot=null,rootBasis=null,modelHeight=1.8,elapsed=0,dragging=false,activeTopic='overview',activeMode='model',explodeProgress=0,explodeTarget=0,autoSequence=true;const meshes=[];const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();
 const explodeSpecs=[
-  {id:'head',label:'头部外壳',body:'neck_pitch_link',side:'right',direction:[0,1,0],distance:.22},
-  {id:'chest',label:'胸腔外壳',body:'torso_link',side:'right',direction:[.38,.18,.92],distance:.25},
-  {id:'pelvis',label:'骨盆外壳',body:'base_link',side:'left',direction:[0,-.8,.6],distance:.20},
-  {id:'left-shoulder',label:'左上臂护甲',body:'l_shoulder_fe_link',side:'left',direction:[0,.2,-1],distance:.22},
-  {id:'right-shoulder',label:'右上臂护甲',body:'r_shoulder_fe_link',side:'right',direction:[0,.2,1],distance:.22},
-  {id:'left-forearm',label:'左前臂外壳',body:'l_wrist_roll_link',side:'left',direction:[0,.15,-1],distance:.22},
-  {id:'right-forearm',label:'右前臂外壳',body:'r_wrist_roll_link',side:'right',direction:[0,.15,1],distance:.22},
-  {id:'left-thigh',label:'左大腿护甲',body:'l_hip_fe_link',side:'left',direction:[0,-.12,-1],distance:.24},
-  {id:'right-thigh',label:'右大腿护甲',body:'r_hip_fe_link',side:'right',direction:[0,-.12,1],distance:.24},
-  {id:'left-knee',label:'左膝外壳',body:'l_knee_fe_link',side:'left',direction:[0,-.32,-1],distance:.20},
-  {id:'right-knee',label:'右膝外壳',body:'r_knee_fe_link',side:'right',direction:[0,-.32,1],distance:.20}
+  {id:'head',label:'头部外壳',body:'neck_pitch_link',side:'right',direction:[0,1,.12],distance:.36},
+  {id:'chest',label:'胸腔外壳',body:'torso_link',side:'right',direction:[.32,.12,1],distance:.40},
+  {id:'pelvis',label:'骨盆外壳',body:'base_link',side:'left',direction:[0,-.9,.42],distance:.34},
+  {id:'left-shoulder',label:'左上臂护甲',body:'l_shoulder_fe_link',side:'left',direction:[0,.18,-1],distance:.38},
+  {id:'right-shoulder',label:'右上臂护甲',body:'r_shoulder_fe_link',side:'right',direction:[0,.18,1],distance:.38},
+  {id:'left-forearm',label:'左前臂外壳',body:'l_wrist_roll_link',side:'left',direction:[0,.08,-1],distance:.38},
+  {id:'right-forearm',label:'右前臂外壳',body:'r_wrist_roll_link',side:'right',direction:[0,.08,1],distance:.38},
+  {id:'left-thigh',label:'左大腿护甲',body:'l_hip_fe_link',side:'left',direction:[0,-.1,-1],distance:.42},
+  {id:'right-thigh',label:'右大腿护甲',body:'r_hip_fe_link',side:'right',direction:[0,-.1,1],distance:.42},
+  {id:'left-knee',label:'左膝外壳',body:'l_knee_fe_link',side:'left',direction:[0,-.24,-1],distance:.34},
+  {id:'right-knee',label:'右膝外壳',body:'r_knee_fe_link',side:'right',direction:[0,-.24,1],distance:.34}
 ];
 const descriptions={overview:{title:'Apollo 人形机器人',number:'01 / 05',summary:'这是 Apptronik Apollo 开源模型的真实关节网格。拖动模型，从前、后、侧面观察它的身体结构。',label:'全尺寸人形平台 · 官方运动链',facts:[['逐片护甲','原模型的 11 片浅色外壳按顺序移开，头、胸、骨盆、四肢外壳各自对应真实网格。'],['内部保持装配','49 个深色关节/连接网格留在身体上，便于看清外壳与运动结构的相邻关系。'],['模型边界','外壳来自 Apollo 原始网格；内部电机细节不在这份模型中。']],tip:'用下方进度条或左右箭头逐片拆开；按“整机”可复位，拖动模型可绕到不同侧面。'},senses:{title:'传感器',number:'02 / 05',summary:'视觉部件位于头部；躯干还装有感知自身方向与运动的惯性传感器。',label:'VISION · IMU · JOINT FEEDBACK',facts:[['视觉部件','头部模型显示 Apollo 配置的视觉传感器和传感器外壳。'],['惯性测量','躯干内的惯性传感器测量角速度与加速度。'],['关节反馈','控制器可通过关节状态知道部件移动了多少。']],tip:'点击头部或下方“传感器”，在机器人上找它的观察位置。'},brain:{title:'控制系统',number:'03 / 05',summary:'模型记录了位置驱动器如何连接到各个运动关节，演示动作目标怎样分配。',label:'SENSING → CONTROL → JOINTS',facts:[['接收信息','控制系统从视觉、惯性与关节信息了解机器人状态。'],['计算指令','程序把动作转化为各个关节的角度目标。'],['一同运动','不同关节配合，机器人才能伸手、弯膝或保持姿态。']],tip:'选一个关节，观察它属于哪条身体运动链。'},power:{title:'电源与能量',number:'04 / 05',summary:'机器人靠电力为计算、传感和关节驱动供能。当前开源文件展示安装位置和运动结构。',label:'ENERGY · DRIVE · FEEDBACK',facts:[['电池安装位','原始模型里保留了躯干内的电池安装结构。'],['电机和驱动','各个关节连着执行器。内部实际电池规格并不由外观网格确定。'],['科普边界','这里不推测或虚构未公开的电池容量和电脑芯片。']],tip:'点选胸部与躯干，寻找供能和控制部件所在的位置。'},joints:{title:'电机与关节',number:'05 / 05',summary:'机器人用电机驱动关节，再靠反馈了解肢体位置。Apollo 开源模型包含 32 组位置驱动器。',label:'ACTUATOR · JOINT · POSITION',facts:[['灵活的双臂','肩、肘与腕部的多轴关节允许手臂改变方向。'],['双腿与平衡','髋、膝和踝部共同支撑身体并调整步态。'],['躯干运动','腰部及头部关节帮助机器人调整方向和姿势。']],tip:'点击肩、肘、髋、膝或脚踝部位，查看对应的运动功能。'}};
 function topicOfName(name){const n=(name||'').toLowerCase();if(/neck|sensor|camera|imu|head|afh/.test(n))return'senses';if(/l_|r_|shoulder|elbow|wrist|hip|knee|ankle|foot|hand/.test(n))return'joints';if(/torso|pelvis|battery/.test(n))return'power';return'overview';}
@@ -88,26 +88,23 @@ function layoutExplodeAnnotations(){
   const projected=[];
   for(const group of rootBasis.userData.explodeParts||[]){
     const annotation=explodeAnnotation.get(group.userData.id);if(!annotation)continue;
-    const panelProgress=THREE.MathUtils.clamp(explodeProgress-group.userData.order,0,1);annotation.badge.style.display=panelProgress>.025?'flex':'none';
-    if(panelProgress<=.025)continue;
+    const panelProgress=THREE.MathUtils.clamp(explodeProgress-group.userData.order,0,1),visible=panelProgress>.025;
+    annotation.badge.style.visibility=visible?'visible':'hidden';annotation.badge.style.opacity=visible?'1':'0';
     const world=group.localToWorld(group.userData.anchor.clone());const point=world.project(camera);
-    projected.push({annotation,side:group.userData.side,x:(point.x*.5+.5)*width,y:(-.5*point.y+.5)*height,depth:point.z});
+    projected.push({annotation,side:group.userData.side,order:group.userData.order,visible,x:(point.x*.5+.5)*width,y:(-.5*point.y+.5)*height,depth:point.z});
   }
-  const padTop=61,padBottom=53,gap=36;
+  const padTop=61,padBottom=112;
   for(const side of ['left','right']){
-    const lane=projected.filter(entry=>entry.side===side).sort((a,b)=>a.y-b.y);
-    const badgeHeight=28,maxY=Math.max(padTop,height-padBottom-badgeHeight);
-    const ys=lane.map(entry=>Math.min(maxY,Math.max(padTop,entry.y-badgeHeight/2)));
-    for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
-    if(ys.length&&ys[ys.length-1]>maxY){ys[ys.length-1]=maxY;for(let i=ys.length-2;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]-gap);}
+    const lane=projected.filter(entry=>entry.side===side).sort((a,b)=>a.order-b.order);
+    const badgeHeight=28,maxY=Math.max(padTop,height-padBottom-badgeHeight),rowGap=lane.length>1?(maxY-padTop)/(lane.length-1):0;
     lane.forEach((entry,index)=>{
-      const {annotation,x,y,depth}=entry,labelY=ys[index]??padTop;
-      const badgeX=side==='left'?12:Math.max(12,width-154);
+      const {annotation,x,y,depth,visible}=entry,labelY=padTop+rowGap*index;
+      const badgeWidth=width<740?116:142,badgeX=side==='left'?12:Math.max(12,width-badgeWidth-12);
       annotation.badge.style.left=`${badgeX}px`;annotation.badge.style.top=`${labelY}px`;
-      const edgeX=side==='left'?badgeX+annotation.badge.offsetWidth:badgeX,elbowX=(x+edgeX)*.5,midY=labelY+14;
-      annotation.line.setAttribute('points',`${x.toFixed(1)},${y.toFixed(1)} ${elbowX.toFixed(1)},${midY.toFixed(1)} ${edgeX.toFixed(1)},${midY.toFixed(1)}`);
-      annotation.line.setAttribute('opacity',depth<=1?.86:0);
-      annotation.dot.setAttribute('cx',x.toFixed(1));annotation.dot.setAttribute('cy',y.toFixed(1));annotation.dot.setAttribute('opacity',depth<=1?.95:0);
+      const edgeX=side==='left'?badgeX+badgeWidth:badgeX,railX=side==='left'?edgeX+15:edgeX-15,midY=labelY+14;
+      annotation.line.setAttribute('points',`${x.toFixed(1)},${y.toFixed(1)} ${railX.toFixed(1)},${y.toFixed(1)} ${railX.toFixed(1)},${midY.toFixed(1)} ${edgeX.toFixed(1)},${midY.toFixed(1)}`);
+      annotation.line.setAttribute('opacity',visible&&depth<=1?.86:0);
+      annotation.dot.setAttribute('cx',x.toFixed(1));annotation.dot.setAttribute('cy',y.toFixed(1));annotation.dot.setAttribute('opacity',visible&&depth<=1?.95:0);
     });
   }
 }
@@ -124,7 +121,7 @@ function makeParts(root){
     mesh.geometry.computeBoundingBox();mesh.updateMatrix();wrapper.userData.anchor=mesh.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(mesh.matrix);
     parent.updateWorldMatrix(true,false);const inverse=new THREE.Matrix4().copy(parent.matrixWorld).invert();wrapper.userData.localDirection=new THREE.Vector3(...spec.direction).normalize().transformDirection(inverse);
     groups.push(wrapper);
-    const badge=document.createElement('div');badge.className='explode-badge '+spec.side;badge.style.display='none';badge.innerHTML=`<span class="explode-badge-number">${String(groups.length).padStart(2,'0')}</span><span>${spec.label}</span>`;explodeLabelLayer.append(badge);
+    const badge=document.createElement('div');badge.className='explode-badge '+spec.side;badge.style.visibility='hidden';badge.style.opacity='0';badge.innerHTML=`<span class="explode-badge-number">${String(groups.length).padStart(2,'0')}</span><span>${spec.label}</span>`;explodeLabelLayer.append(badge);
     const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('class','explode-leader');explodeSvg.append(line);
     const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('class','explode-dot');dot.setAttribute('r','3.5');explodeSvg.append(dot);
     explodeAnnotation.set(spec.id,{badge,line,dot});
