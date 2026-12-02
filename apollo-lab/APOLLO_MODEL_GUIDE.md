@@ -63,6 +63,31 @@
 
 完整清单含关节地址、初始 qpos、轴、驱动器 `kp`、`ctrlrange`、`forcerange` 和父 body 路径，见 [`apollo-rig-map.json`](./apollo-rig-map.json)。该文件由 [`analyze_model.py`](./analyze_model.py) 从 XML 重新提取并校验，不需要手工复制每个角度。
 
+## 连杆是怎样运动的
+
+Apollo 这份 MJCF 描述的是**开链串联关节骨架**：每个可动 body 有一个局部转轴，子 body 继承父 body 的位置和姿态。求某个零件的世界姿态时，按“父级世界变换 × 子级固定安装变换 × 该关节绕本地轴的旋转”逐级相乘。转动肩关节时，肘、腕和手会随下游层级一起移动；只转肘关节时，躯干不会跟着动。
+
+源码核对结果：33 个 joint 由 1 个浮动基座和 32 个 `hinge` 旋转关节组成；32 个 actuator 都是 MuJoCo 的 `position` 位置目标控制器。模型没有 `slide` 直线关节、tendon 或 equality 连接约束。因此它定义的是关节如何转、控制器追踪什么角度，不是液压缸、齿轮箱或滚珠丝杆的内部 CAD。39 个 `qpos` 数值中，浮动基座占 7 个（位置加四元数），其余 32 个是关节角；38 个速度自由度中，浮动基座占 6 个，合计 32+6。
+
+| 运动链 | 由近端到远端的转轴 | 运动结果 |
+|---|---|---|
+| 躯干 | `torso_yaw → torso_roll → torso_pitch` | 骨盆上方的腰部依次可转向、侧倾和前后俯仰。 |
+| 颈部 | `neck_yaw → neck_roll → neck_pitch` | 头部在躯干之上转向、侧倾和点头；后两节 body 在层级里存在，但没有独立外观网格。 |
+| 每条手臂 | `shoulder_aa → shoulder_ie → shoulder_fe → elbow_fe → wrist_roll → wrist_yaw → wrist_pitch` | 肩部三轴、肘部屈伸、腕部三轴依次传递姿态。手指网格固定挂在腕部总成下，没有手指驱动关节。 |
+| 每条腿 | `hip_ie → hip_aa → hip_fe → knee_fe → ankle_ie → ankle_pd` | 髋部三轴、膝屈伸和踝部两轴串联到脚。单独转膝会连带改变脚的位置；踝关节可补偿脚掌角度。 |
+
+关节轴在各自 body 的**局部坐标**里定义，并不是统一的世界坐标方向。转轴名称里的 `aa / ie / fe / pd` 分别表示外展/内收、内旋/外旋、屈曲/伸展、跖屈/背屈。身体上游先转过后，下游关节的世界朝向也随之改变，所以网页动作要沿节点层级算，不能把所有零件直接绕世界 X/Y/Z 旋转。
+
+### 执行器与“液压杆”怎么区分
+
+Apptronik 与 TI 的[公开案例](https://www.ti.com/zh-tw/about-ti/company/case-study/apptronik.html)说 Apollo 使用 Apptronik 自研的**电动直线执行器和旋转执行器**；这说明“有伸缩动作”可以作为电动直线执行器原理来科普，但不等于本地 MJCF 给出了哪一个关节的执行器安装点或内部结构。这里的 `position` 是仿真控制器类型，不能据此认定关节由液压缸驱动，也不能反推出里面一定是丝杆。故后续拆解可以分三层标注：原模型真实连杆/关节网格、源文件未提供的执行器内部 CAD、单独标为“电动执行器原理示意”的教学件。不要把后两者伪装成 Apollo 原厂零件。
+
+如果展示连杆推动关节的动画，现阶段应以关节角为准：从 `stand` keyframe 起步，驱动一个目标关节到合法范围内的角度，再让父子变换自然带动下游部件。例如左肘从 `-22.9°` 缓慢弯到 `-60°`（源范围 `-150°..10°`），前臂和手随肘一起移动；胸腔与双腿保持原姿势。这是由原模型关节树驱动的运动学演示，不是把执行器内部构造还原出来，也不包含 MuJoCo 的力矩、碰撞与平衡求解。
+
+### 动画绑定的实现注意
+
+网页 GLB 在关节节点和同名 visual geom wrapper 之间存在重复名称；加载器会给部分重复名加 `_1` 等后缀。做动作时不能只按 `Object3D.name` 猜节点。应在 GLB 转换器给每个 body 节点写入稳定的 `mjcfBodyPath`（如 `base_link/torso_roll_link/torso_pitch_link/torso_link/l_elbow_fe_link`），再按该路径建立节点索引；否则容易把角度写到外壳 mesh wrapper 上，出现部件转轴错位。
+
 ## 机器人坐标与姿势
 
 MJCF 使用 **Z-up**。转换 GLB 时在最外层 root 加了四元数 `[-0.7071068, 0, 0, 0.7071068]`，把模型转到 Three.js 的 **Y-up**。子 body 的局部关节轴仍沿自己的 MJCF body 局部坐标走。动画应围绕 body 节点的本地关节轴旋转，不能用屏幕上下左右猜轴。
@@ -71,8 +96,8 @@ XML 中名为 `stand` 的 keyframe 就是现网页显示的起始姿势：腿有
 
 ## 真动画怎么接
 
-1. 用关节名查 `joints[].body`，再通过 `robot.getObjectByName(bodyName)` 取原 body 节点；`positionRangeRad` 是唯一行程限制来源。
-2. 开始播放时缓存该节点的原始 `quaternion`。按目标关节角与 canonical 角的差值，用局部轴角增量与原姿态组合；每帧重置为 `canonicalQuaternion × jointDelta`，不要逐帧不断乘新的 quat，不然误差会累计。
+1. 用关节名查 `joints[].bodyPath`，通过 GLB 中稳定的 `mjcfBodyPath` 元数据定位原 body 节点；不要依赖可能重复的 `Object3D.name`。`positionRangeRad` 是唯一行程限制来源。
+2. 保存每个 body 的 canonical 姿态与 canonical 角。每帧将节点姿态重算为 `canonicalQuaternion × axisAngle(axisBodyLocal, targetAngle - canonicalAngle)`；不要逐帧累乘新的 quat，不然误差会累计。
 3. 统一用秒为时间单位：`elapsedSeconds` 驱动整段姿势曲线，`deltaSeconds` 只服务时间步；动作完成、暂停或重播要恢复相同初始姿势。手臂挥手可以先做克制、明确的教学演示。
 4. 如果制作双足步态，应把步态接触、脚底高度和躯干摆动当成一个整段动作一起审查。没有 MuJoCo dynamics 或其他物理求解器时，把作品标为「预设运动学演示」，不要宣称机器人能靠该姿势真实自平衡。
 
