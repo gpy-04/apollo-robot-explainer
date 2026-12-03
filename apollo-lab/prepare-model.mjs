@@ -1,13 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {gzipSync} from 'node:zlib';
 
 const root=path.resolve(import.meta.dirname,'..');
 const assetDir=path.join(root,'apollo-mujoco-assets');
-const depDir='C:/Users/shangguan/.codex/skills/teardown/node_modules';
-const {STLLoader}=await import(pathToFileURL(path.join(depDir,'three/examples/jsm/loaders/STLLoader.js')));
-const {mergeVertices}=await import(pathToFileURL(path.join(depDir,'three/examples/jsm/utils/BufferGeometryUtils.js')));
 const source=await fs.readFile(path.join(assetDir,'apptronik_apollo.xml'),'utf8');
 // The small source parser retains the MJCF hierarchy and all authored transforms.
 const doc={tag:'document',attrs:{},children:[]};let stack=[doc];

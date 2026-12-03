@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
-
-const require = createRequire('C:/Users/shangguan/.codex/skills/teardown/package.json');
-const {chromium} = require('playwright');
+import {chromium} from 'playwright';
 const root = path.resolve(import.meta.dirname,'..');
 const output = path.join(root,'output','apollo-motion');
 await fs.mkdir(output,{recursive:true});
-const browser = await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11','--enable-webgl','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+const browser = await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {}),headless:true,args:['--enable-webgl','--ignore-gpu-blocklist','--allow-file-access-from-files']});
 const errors=[];
 const captureErrors = page => {
   page.on('pageerror',error=>errors.push(error.message));
@@ -114,9 +111,49 @@ try{
   assert.equal((await state(reduced)).playing,false,'Reduced-motion preference must disable autoplay');
   await reduced.locator('[data-motion=wave]').click();
   assert.equal((await state(reduced)).playing,true,'Explicit user action can start motion');
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('#motionReset').click();
+  await page.locator('.joint-panel summary').click();
+  await page.locator('.chain-step[data-topic=overview]').click();
+  await page.locator('#viewReset').click();
+  assert.equal(await page.locator('.stage-actions [data-mode=model]').getAttribute('aria-pressed'),'true');
+  const afterViewReset=await state(page);
+  await page.locator('#viewReset').click();
+  assert.deepEqual(await state(page),afterViewReset,'Resetting the camera must preserve the paused robot pose');
+  await screenshot(page,'14-ui-desktop.png');
+  await page.locator('#helpOpen').click();
+  assert.equal(await page.locator('#helpDialog').evaluate(dialog=>dialog.open),true);
+  await screenshot(page,'15-ui-help.png');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#helpDialog').evaluate(dialog=>dialog.open),false);
+  assert.equal(await page.locator('#helpOpen').evaluate(button=>document.activeElement===button),true,'Help must restore keyboard focus');
+  await page.locator('#tourBtn').click();
+  assert.equal(await page.locator('.chain-step[data-topic=senses]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.model-details').evaluate(details=>details.open),true);
+  assert.equal(await page.locator('.stage-actions [data-mode=model]').getAttribute('aria-pressed'),'true','Structure tour should retain the model view');
+  await page.locator('.model-details summary').click();
+  await page.locator('.chain-step[data-topic=overview]').click();
+  const responsive=[];
+  for(const width of [320,390,768,1024,1920]){
+    await page.setViewportSize({width,height:width<821?844:1000});
+    await page.waitForTimeout(150);
+    const layout=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,canvas:document.querySelector('canvas').getBoundingClientRect().toJSON(),buttons:[...document.querySelectorAll('[data-motion],.stage-actions button')].map(button=>button.getBoundingClientRect().toJSON())}));
+    assert(layout.width<=width,`No horizontal overflow at ${width}px`);
+    assert(layout.canvas.height>300,`Model must remain usable at ${width}px`);
+    assert(layout.buttons.every(bounds=>bounds.x>=0 && bounds.right<=width),`Controls must fit at ${width}px`);
+    responsive.push({width,canvasWidth:layout.canvas.width,canvasHeight:layout.canvas.height});
+    if(width===390)await screenshot(page,'16-ui-mobile.png');
+  }
+  const staticOutput=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
+  captureErrors(staticOutput);
+  staticOutput.on('request',request=>{if(/^https?:/.test(request.url()))external.push(request.url());});
+  await staticOutput.goto(pathToFileURL(path.join(root,'dist/index.html')).href);
+  await staticOutput.waitForFunction(()=>window.apolloLab?.getMotionState()?.joints.length===32,null,{timeout:60000});
+  assert.equal((await state(staticOutput)).playing,false);
+  assert.equal(await staticOutput.locator('[data-motion=walk]').isEnabled(),true);
   assert.equal(external.length,0,'Standalone page must not request external dependencies');
   assert.deepEqual(errors,[]);
-  const report={passed:true,offline:true,externalRequests:external,errors,mobile,checks:['autoplay','pause/resume','removed motion timeline','six motion buttons','alternating walking support','paused mid-step','jump crouch / airborne / landing','manual joint','speed while paused','reset','airborne explode interruption','cutaway return','mesh picking','mobile six-button layout','reduced motion']};
+  const report={passed:true,offline:true,frontendOnly:true,externalRequests:external,errors,mobile,responsive,checks:['autoplay','pause/resume','removed motion timeline','six motion buttons','alternating walking support','paused mid-step','jump crouch / airborne / landing','manual joint','speed while paused','reset','airborne explode interruption','cutaway return','mesh picking','mobile six-button layout','reduced motion','camera reset preserves pose','help dialog keyboard focus','structure tour','responsive 320–1920px','standalone dist without network']};
   await fs.writeFile(path.join(output,'verification.json'),JSON.stringify(report,null,2));
   console.log(JSON.stringify(report));
 } finally {await browser.close();}

@@ -10,24 +10,24 @@ const canvas=document.createElement('canvas');canvas.id='apolloCanvas';canvas.se
 const loading=document.createElement('div');loading.id='modelLoadState';loading.innerHTML='<span></span><b>正在读取 Apollo 原始关节网格</b><small>准备真实零件与运动链</small>';host.append(loading);
 const explodeOverlay=document.createElement('div');explodeOverlay.className='explode-overlay';explodeOverlay.setAttribute('aria-hidden','true');explodeOverlay.innerHTML='<svg class="explode-leaders"></svg><div class="explode-label-layer"></div>';host.append(explodeOverlay);
 const explodeSvg=explodeOverlay.querySelector('.explode-leaders'),explodeLabelLayer=explodeOverlay.querySelector('.explode-label-layer');const explodeAnnotation=new Map();
-const sequencePanel=document.createElement('div');sequencePanel.className='explode-sequence-panel';sequencePanel.innerHTML='<div class="sequence-heading"><span>APOLLO / ARMOR RELEASE</span><b id="sequenceStatus" aria-live="polite">已拆 0 / 11</b></div><div class="sequence-controls"><button type="button" id="sequencePrev" aria-label="上一片护甲">‹</button><input id="sequenceRange" type="range" min="0" max="11" step="1" value="0" aria-label="逐片拆解护甲"><button type="button" id="sequenceNext" aria-label="下一片护甲">›</button><button type="button" id="sequencePlay">暂停</button></div><div class="sequence-note">原模型浅色外壳逐片移开 · 深色关节结构留在原位</div>';host.append(sequencePanel);
+const sequencePanel=document.createElement('div');sequencePanel.className='explode-sequence-panel';sequencePanel.innerHTML='<div class="sequence-heading"><span>外壳拆解</span><b id="sequenceStatus" aria-live="off">已拆 0 / 11</b></div><div class="sequence-controls"><button type="button" id="sequencePrev" aria-label="上一片护甲">‹</button><input id="sequenceRange" type="range" min="0" max="11" step="1" value="0" aria-label="逐片拆解护甲"><button type="button" id="sequenceNext" aria-label="下一片护甲">›</button><button type="button" id="sequencePlay">暂停</button></div><div class="sequence-note">外壳依次移开，内部关节保持连接。</div>';host.append(sequencePanel);
 const sequenceStatus=sequencePanel.querySelector('#sequenceStatus'),sequenceRange=sequencePanel.querySelector('#sequenceRange'),sequencePlay=sequencePanel.querySelector('#sequencePlay');
 const cinematicOverlay=document.createElement('div');cinematicOverlay.className='cutaway-cinematic';cinematicOverlay.setAttribute('aria-hidden','true');cinematicOverlay.innerHTML='<div class="cutaway-letterbox top"></div><div class="cutaway-letterbox bottom"></div><div class="cutaway-title"><span>APOLLO / SECTION 01</span><b>胸腔内部剖切</b></div><div class="cutaway-scan"></div><div class="cutaway-source">ORIGINAL JOINT MESH · SOURCE-ACCURATE</div>';host.append(cinematicOverlay);
 const motionControls=mountMotionControls({host,setMode});
 window.apolloLab=Object.freeze({getMotionState:()=>motionControls.snapshot()});
 
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.55));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.localClippingEnabled=true;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#121a1d');
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.55));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.localClippingEnabled=true;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e9edf3');
 const sectionPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),.28);let cameraFlight=null,perspectiveHome=null,cutawayOverlayTimer=0;
 const camera=new THREE.PerspectiveCamera(29,host.clientWidth/Math.max(host.clientHeight,1),.025,80);camera.position.set(2.5,2,-5.4);camera.up.set(0,1,0);
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=1.4;controls.maxDistance=8;controls.minPolarAngle=.28;controls.maxPolarAngle=Math.PI-.18;controls.target.set(0,.98,0);controls.autoRotate=false;controls.autoRotateSpeed=.42;
-scene.add(new THREE.HemisphereLight('#e0e8e9','#252d30',1.08));
+scene.add(new THREE.HemisphereLight('#ffffff','#8e9ab0',1.08));
 const key=new THREE.DirectionalLight('#fff6e8',1.8);key.position.set(-3.5,5.8,-2.6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.near=.2;key.shadow.camera.far=11;key.shadow.normalBias=.026;key.shadow.bias=-.0003;scene.add(key);
 const fill=new THREE.DirectionalLight('#d5dcde',.72);fill.position.set(3.2,3.6,3);scene.add(fill);
 const rim=new THREE.DirectionalLight('#b7d1d3',.95);rim.position.set(0,3,-4);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,80),new THREE.MeshStandardMaterial({color:'#101518',roughness:.96,metalness:.02}));floor.rotation.x=-Math.PI/2;floor.position.y=.006;floor.receiveShadow=true;scene.add(floor);
-const stageGrid=new THREE.GridHelper(8,32,'#344044','#283236');stageGrid.position.y=.008;stageGrid.material.transparent=true;stageGrid.material.opacity=.31;scene.add(stageGrid);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,80),new THREE.ShadowMaterial({opacity:.14}));floor.rotation.x=-Math.PI/2;floor.position.y=.006;floor.receiveShadow=true;scene.add(floor);
+const stageGrid=new THREE.GridHelper(8,32,'#aebbd1','#b9c5d8');stageGrid.position.y=.005;stageGrid.material.transparent=true;stageGrid.material.opacity=.24;scene.add(stageGrid);
 let robot=null,rootBasis=null,modelHeight=1.8,elapsed=0,dragging=false,activeTopic='overview',activeMode='model',explodeProgress=0,explodeTarget=0,autoSequence=true;const meshes=[];const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();
 const explodeSpecs=[
   {id:'head',label:'头部外壳',body:'neck_pitch_link',side:'right',direction:[0,1,.12],distance:.36},
@@ -43,11 +43,12 @@ const explodeSpecs=[
   {id:'right-knee',label:'右膝外壳',body:'r_knee_fe_link',side:'right',direction:[0,-.24,1],distance:.34}
 ];
 const descriptions={overview:{title:'Apollo 人形机器人',number:'01 / 05',summary:'这是 Apptronik Apollo 开源模型的真实关节网格。拖动模型，从前、后、侧面观察它的身体结构。',label:'全尺寸人形平台 · 官方运动链',facts:[['逐片护甲','原模型的 11 片浅色外壳按顺序移开，头、胸、骨盆、四肢外壳各自对应真实网格。'],['内部保持装配','49 个深色关节/连接网格留在身体上，便于看清外壳与运动结构的相邻关系。'],['模型边界','外壳来自 Apollo 原始网格；内部电机细节不在这份模型中。']],tip:'用下方进度条或左右箭头逐片拆开；按“整机”可复位，拖动模型可绕到不同侧面。'},senses:{title:'传感器',number:'02 / 05',summary:'视觉部件位于头部；躯干还装有感知自身方向与运动的惯性传感器。',label:'VISION · IMU · JOINT FEEDBACK',facts:[['视觉部件','头部模型显示 Apollo 配置的视觉传感器和传感器外壳。'],['惯性测量','躯干内的惯性传感器测量角速度与加速度。'],['关节反馈','控制器可通过关节状态知道部件移动了多少。']],tip:'点击头部或下方“传感器”，在机器人上找它的观察位置。'},brain:{title:'控制系统',number:'03 / 05',summary:'模型记录了位置驱动器如何连接到各个运动关节，演示动作目标怎样分配。',label:'SENSING → CONTROL → JOINTS',facts:[['接收信息','控制系统从视觉、惯性与关节信息了解机器人状态。'],['计算指令','程序把动作转化为各个关节的角度目标。'],['一同运动','不同关节配合，机器人才能伸手、弯膝或保持姿态。']],tip:'选一个关节，观察它属于哪条身体运动链。'},power:{title:'躯干剖切',number:'04 / 05',summary:'镜头切入胸腔剖面，打开原模型的躯干外壳，显示真实存在的电池安装架、颈部安装件与躯干关节网格。',label:'TORSO SECTION · SOURCE MESH',facts:[['电池安装架','battery_mount_fix 是开源模型中的真实支架网格，不包含电芯。'],['颈部连接件','neck_mount_fix_link 与 neck_yaw_link 位于胸腔上方，连接头颈关节链。'],['模型边界','Apollo 源文件没有电芯、CPU 或执行器内部 CAD；剖切以外壳开口和原有关节网格呈现。']],tip:'点击“整机”会拉远镜头；再次点“透视”重播剖切入场。'},joints:{title:'电机与关节',number:'05 / 05',summary:'机器人用电机驱动关节，再靠反馈了解肢体位置。Apollo 开源模型包含 32 组位置驱动器。',label:'ACTUATOR · JOINT · POSITION',facts:[['灵活的双臂','肩、肘与腕部的多轴关节允许手臂改变方向。'],['双腿与平衡','髋、膝和踝部共同支撑身体并调整步态。'],['躯干运动','腰部及头部关节帮助机器人调整方向和姿势。']],tip:'点击肩、肘、髋、膝或脚踝部位，查看对应的运动功能。'}};
-descriptions.overview.tip='点击下方按钮播放原地走路、起跳落地、挥手等动作；可暂停、复位和调速。展开“手动调关节”可控制全部 32 个轴。';
+descriptions.overview.summary='32 个关节沿原始运动链连接。播放一个动作，或点选模型，看看身体的不同部分如何配合。';
+descriptions.overview.tip='选择「原地走路」观察双腿与摆臂配合，也可以展开「手动调关节」自己试试。';
 descriptions.joints.tip='在“手动调关节”中选择肩、肘、髋、膝或脚踝，再拖动角度滑块；源模型限位会限制可用行程。';
 function topicOfName(name){const n=(name||'').toLowerCase();if(/neck|sensor|camera|imu|head|afh/.test(n))return'senses';if(/l_|r_|shoulder|elbow|wrist|hip|knee|ankle|foot|hand/.test(n))return'joints';if(/torso|pelvis|battery/.test(n))return'power';return'overview';}
-function setTopic(id){if(!descriptions[id])return;activeTopic=id;const d=descriptions[id];$('inspectTitle').textContent=d.title;$('inspectNumber').textContent=d.number;$('inspectSummary').textContent=d.summary;const visualLabel=$('visualLabel');if(visualLabel)visualLabel.textContent=d.label;$('tryText').textContent=d.tip;$('factList').innerHTML=d.facts.map((f,i)=>`<div class="fact"><span class="fact-icon">${String(i+1).padStart(2,'0')}</span><div><strong>${f[0]}</strong><p>${f[1]}</p></div></div>`).join('');document.querySelectorAll('.chain-step').forEach(b=>b.classList.toggle('active',b.dataset.topic===id));$('inspectEyebrow').textContent='APOLLO SYSTEM / '+d.number;for(const m of meshes){const hit=topicOfName(m.userData.bodyName)===id;const selected=id!=='overview'&&hit;m.material.emissive.set(selected?'#53605f':'#000000');m.material.emissiveIntensity=selected?.16:0;}const region=meshes.find(m=>topicOfName(m.userData.bodyName)===id);if(id!=='overview'&&region){const world=region.getWorldPosition(new THREE.Vector3());focusIndicator.position.set(world.x,world.y,world.z);focusIndicator.visible=true}else focusIndicator.visible=false;}
-const focusIndicator=new THREE.Group();const focusRing=new THREE.Mesh(new THREE.TorusGeometry(.052,.0028,4,40),new THREE.MeshBasicMaterial({color:'#b7c9c3',transparent:true,opacity:.83}));focusRing.rotation.x=Math.PI/2;focusIndicator.add(focusRing);const centerMark=new THREE.Mesh(new THREE.SphereGeometry(.012,10,8),new THREE.MeshBasicMaterial({color:'#d5e0dc'}));focusIndicator.add(centerMark);scene.add(focusIndicator);focusIndicator.visible=false;
+function setTopic(id){if(!descriptions[id])return;activeTopic=id;const d=descriptions[id];$('inspectTitle').textContent=d.title;$('inspectSummary').textContent=d.summary;$('tryText').textContent=d.tip;$('factList').innerHTML=d.facts.map(f=>`<div class="fact"><strong>${f[0]}</strong><p>${f[1]}</p></div>`).join('');document.querySelectorAll('.chain-step').forEach(b=>{b.classList.toggle('active',b.dataset.topic===id);b.setAttribute('aria-pressed',String(b.dataset.topic===id));});for(const m of meshes){const selected=id!=='overview'&&topicOfName(m.userData.bodyName)===id;m.material.emissive.set(selected?'#3152b5':'#000000');m.material.emissiveIntensity=selected?.16:0;}const region=meshes.find(m=>topicOfName(m.userData.bodyName)===id);if(id!=='overview'&&region){region.getWorldPosition(focusIndicator.position);focusIndicator.visible=true}else focusIndicator.visible=false;}
+const focusIndicator=new THREE.Group();const focusRing=new THREE.Mesh(new THREE.TorusGeometry(.052,.0028,4,40),new THREE.MeshBasicMaterial({color:'#2f5bea',transparent:true,opacity:.83}));focusRing.rotation.x=Math.PI/2;focusIndicator.add(focusRing);const centerMark=new THREE.Mesh(new THREE.SphereGeometry(.012,10,8),new THREE.MeshBasicMaterial({color:'#2f5bea'}));focusIndicator.add(centerMark);scene.add(focusIndicator);focusIndicator.visible=false;
 function refreshSequenceUi(){
   const count=explodeSpecs.length,completed=Math.min(count,Math.floor(explodeProgress+1e-3)),activeIndex=Math.min(count-1,Math.floor(explodeProgress));
   const moving=explodeProgress<count&&explodeProgress-activeIndex>.02;
@@ -112,10 +113,9 @@ function setMode(mode){
   motionControls.setMode(mode);
   if(mode==='explode'&&(previousMode!=='explode'||explodeProgress>=explodeSpecs.length-.01)){explodeProgress=0;explodeTarget=explodeSpecs.length;autoSequence=true;}
   else if(mode!=='explode'){explodeTarget=0;autoSequence=false;}
-  $('diagram').classList.toggle('exploded',mode==='explode');
-  $('viewModeLabel').textContent=mode==='model'?'APOLLO / ORIGINAL MJCF':mode==='explode'?'APOLLO / ARMOR SEQUENCE':mode==='xray'?'APOLLO / CINEMATIC CUTAWAY':'APOLLO / INTERNAL MESHES';
-  $('stageTitle').textContent=mode==='model'?'32 轴关节动作 · 可旋转查看':mode==='explode'?'原模型外壳逐片脱离 · 内部关节保持装配':mode==='xray'?'胸腔剖切 · 查看原模型内部网格':'Apollo 机构网格 · 内部结构透视';
-  $('modelCaption').textContent=mode==='explode'?'11 片原模型外壳逐件拆解 · 双臂双腿骨架保持连接':mode==='xray'?'镜头绕入胸腔剖面 · 原始安装件与关节结构':'下方选择动作 · 鼠标拖动旋转 · 滚轮缩放';
+  $('viewModeLabel').textContent=mode==='model'?'整机模型':mode==='explode'?'外壳拆解':'躯干剖切';
+  $('stageTitle').textContent=mode==='model'?'拖动旋转，点选部件':mode==='explode'?'11 片外壳，逐件展开':'观察原始安装件与关节';
+  $('modelCaption').textContent=mode==='explode'?'逐片打开外壳，观察连接关系':mode==='xray'?'拖动视角，观察躯干内部':'拖动旋转 · 滚轮缩放 · 点选部件';
   host.parentElement.classList.toggle('is-sequencing',mode==='explode');
   explodeOverlay.classList.toggle('is-active',mode==='explode');sequencePanel.classList.toggle('is-active',mode==='explode');
   document.querySelectorAll('.stage-actions [data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===mode);b.setAttribute('aria-pressed',b.dataset.mode===mode)});
@@ -132,8 +132,11 @@ sequencePanel.querySelector('#sequenceNext').addEventListener('click',()=>{autoS
 sequencePlay.addEventListener('click',()=>{if(autoSequence){autoSequence=false;explodeTarget=Math.round(explodeProgress);}else{if(explodeProgress>=explodeSpecs.length-.01)explodeProgress=0;explodeTarget=explodeSpecs.length;autoSequence=true;}refreshSequenceUi();});
 document.querySelectorAll('.chain-step').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));
 document.querySelectorAll('.part-nav').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));
-document.getElementById('tourBtn').textContent='结构导览';
-document.getElementById('tourBtn').addEventListener('click',()=>{const ids=['overview','senses','brain','power','joints'];const next=(ids.indexOf(activeTopic)+1)%ids.length;setTopic(ids[next]);if(activeMode==='model')setMode('xray');});
+document.getElementById('tourBtn').addEventListener('click',()=>{const ids=['overview','senses','brain','power','joints'];const next=(ids.indexOf(activeTopic)+1)%ids.length;setTopic(ids[next]);document.querySelector('.model-details').open=true;});
+const helpDialog=$('helpDialog');
+$('helpOpen').addEventListener('click',()=>helpDialog.showModal());
+for(const id of ['helpClose','helpDone']) $(id).addEventListener('click',()=>helpDialog.close());
+helpDialog.addEventListener('click',event=>{if(event.target!==helpDialog)return;const rect=helpDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)helpDialog.close();});
 function animateExplode(dt){
   const step=Number.isFinite(dt)?Math.min(Math.max(dt,0),.5):1/60;
   if(autoSequence){explodeProgress=Math.min(explodeTarget,explodeProgress+step*2.7);if(explodeProgress>=explodeTarget-.001){explodeProgress=explodeTarget;autoSequence=false;}}
@@ -230,10 +233,17 @@ async function boot(){try{
     camera.position.copy(center).addScaledVector(direction,distance);
     camera.near=Math.max(.025,distance*.002);camera.far=distance*18;camera.updateProjectionMatrix();controls.saveState();
     environment.dispose();pmrem.dispose();
-    loading.classList.add('is-hidden');host.classList.add('is-loaded');setTopic('overview');$('stageTitle').textContent='32 轴关节动作 · 可旋转查看';$('modelCaption').textContent='下方选择动作 · 鼠标拖动旋转 · 滚轮缩放';
+    loading.classList.add('is-hidden');host.classList.add('is-loaded');setTopic('overview');$('stageTitle').textContent='拖动旋转，点选部件';$('modelCaption').textContent='拖动旋转 · 滚轮缩放 · 点选部件';
   },error=>{motionControls.fail();console.error('Apollo source model could not be loaded.',error);loading.classList.add('is-error');loading.innerHTML='<b>Apollo 三维模型没有加载</b><small>可以刷新页面重试。</small>';});
 }catch(error){motionControls.fail();console.error('Apollo source model could not be loaded.',error);loading.classList.add('is-error');loading.innerHTML='<b>Apollo 三维模型没有加载</b><small>可以刷新页面重试。</small>';}}
 boot();
+function resetView(){
+  if(cameraFlight)finishCameraFlight();
+  if(activeMode!=='model')setMode('model');
+  if(cameraFlight)finishCameraFlight();
+  perspectiveHome=null;controls.reset();
+}
+$('viewReset').addEventListener('click',resetView);
 const resize=new ResizeObserver(entries=>{for(const entry of entries){const {width,height}=entry.contentRect;if(width<1||height<1)continue;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}});resize.observe(host);
 function selectAt(event){if(dragging||!robot)return;const rect=canvas.getBoundingClientRect();pointer.set(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObject(robot,true)[0];if(hit){let n=hit.object;while(n&&n!==robot&&!n.isMesh){if(n.userData?.bodyName)break;n=n.parent;}setTopic(topicOfName(n?.userData.bodyName||hit.object.userData.bodyName||n?.name||''));}}
 let down=null;canvas.tabIndex=0;canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];dragging=false;});canvas.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)dragging=true;});canvas.addEventListener('pointerup',e=>{if(down&&!dragging)selectAt(e);down=null;});canvas.addEventListener('pointercancel',()=>{down=null;});canvas.addEventListener('keydown',e=>{if(e.key==='Escape'){setTopic('overview');setMode('model');motionControls.reset();controls.reset();}});

@@ -1,4 +1,5 @@
 import {ApolloMotion, JOINTS, MOTIONS} from './motion.js';
+import {icon} from './icons.js';
 
 const degrees = radians => radians * 180 / Math.PI;
 const labelOf = name => {
@@ -14,17 +15,16 @@ export function mountMotionControls({host, setMode}) {
   panel.className = 'motion-panel';
   panel.setAttribute('aria-label', '机器人关节动作');
   panel.innerHTML = `
-    <div class="motion-top"><span class="motion-eyebrow">动作实验</span>
-      <div class="motion-presets">${MOTIONS.map(clip => `<button type="button" data-motion="${clip.id}" disabled aria-pressed="false">${clip.label}</button>`).join('')}</div>
-      <span class="motion-status" id="motionStatus" role="status">正在连接关节</span>
-    </div>
+    <div class="section-heading"><h2>动作控制</h2><span>6 组预设</span></div>
+    <p class="motion-subtitle">选一个动作，观察关节如何配合。</p>
+    <div class="motion-presets">${MOTIONS.map(clip => `<button type="button" data-motion="${clip.id}" disabled aria-pressed="false">${icon(clip.id)}<span>${clip.label}</span></button>`).join('')}</div>
     <div class="motion-playback">
-      <button type="button" id="motionPlay" disabled>播放</button>
-      <button type="button" id="motionReset" disabled>复位</button>
-      <label class="motion-speed-label">速度 <select id="motionSpeed" aria-label="动作播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+      <button type="button" id="motionPlay" disabled>${icon('play')}<span>播放</span></button>
+      <button type="button" id="motionReset" disabled title="恢复初始站姿">复位</button>
+      <label class="motion-speed-label"><select id="motionSpeed" aria-label="动作播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
       <label class="motion-loop-label"><input id="motionLoop" type="checkbox" checked>循环</label>
-    </div>`;
-  host.parentElement.insertAdjacentElement('afterend', panel);
+    </div><span class="motion-status" id="motionStatus" role="status" aria-live="off">正在连接关节</span>`;
+  document.getElementById('motionMount').append(panel);
 
   const manualPanel = document.createElement('details');
   manualPanel.className = 'joint-panel';
@@ -40,11 +40,7 @@ export function mountMotionControls({host, setMode}) {
       <div class="joint-limits"><span id="jointMin">−150°</span><span>原模型行程</span><span id="jointMax">10°</span></div>
       <p>拖动滑块可定格姿态；点击动作按钮恢复演示。</p>
     </div>`;
-  document.getElementById('factList').insertAdjacentElement('afterend', manualPanel);
-  const note = document.createElement('p');
-  note.className = 'motion-accuracy';
-  note.textContent = '预设运动学演示 · 关节遵循源模型限位，未模拟动力学与平衡。';
-  manualPanel.insertAdjacentElement('afterend', note);
+  document.getElementById('jointMount').append(manualPanel);
 
   const find = id => document.getElementById(id);
   const play = find('motionPlay'), reset = find('motionReset');
@@ -59,6 +55,7 @@ export function mountMotionControls({host, setMode}) {
     if (!motion) return;
     const enabled = motion.enabled;
     panel.classList.toggle('is-suspended', !enabled);
+    panel.classList.toggle('is-playing', motion.playing && enabled);
     for (const button of buttons) {
       button.disabled = false;
       button.setAttribute('aria-pressed', String(!motion.manual && button.dataset.motion === motion.clip.id));
@@ -67,9 +64,10 @@ export function mountMotionControls({host, setMode}) {
     reset.disabled = !enabled;
     jointSelect.disabled = !enabled;
     range.disabled = !enabled;
-    play.textContent = motion.playing ? '暂停' : '播放';
+    const playLabel = motion.playing ? '暂停' : '播放';
+    if (play.querySelector('span').textContent !== playLabel) play.innerHTML = icon(motion.playing ? 'pause' : 'play') + `<span>${playLabel}</span>`;
     play.setAttribute('aria-label', motion.playing ? '暂停关节动作' : '播放关节动作');
-    const text = !enabled ? '点击动作返回整机' : motion.manual ? '手动姿态' : `${motion.playing ? '播放中' : '已暂停'} · ${motion.phaseLabel || '32 轴已连接'}`;
+    const text = !enabled ? '选择动作即可返回整机' : motion.manual ? '手动姿态 · 已暂停动作' : `${motion.playing ? '播放中' : '已暂停'} · ${motion.phaseLabel || motion.clip.label}`;
     if (text !== lastStatus) {status.textContent = text; lastStatus = text;}
     const index = JOINTS.findIndex(joint => joint.name === jointSelect.value);
     const joint = JOINTS[index];

@@ -105,7 +105,13 @@ XML 中名为 `stand` 的 keyframe 就是现网页显示的起始姿势：腿有
 
 [`locomotion.js`](./locomotion.js) 按原模型的六轴腿链建立独立正向运动学，并用带阻尼的雅可比逆运动学匹配脚底的位置和朝向。脚底方向沿源 XML 的 sole frame，接触高度由原始 STL 的最低可见顶点校准到地面上方约 2 mm。原地走路每周期 1.8 秒，左右脚交替抬高约 10.5 cm；支撑脚固定，骨盆向支撑侧移动，手臂反向摆动。起跳落地每周期 3.2 秒，包含下蹲、蹬地、双脚腾空、落地缓冲及恢复站立；腾空轨迹按给定重力加速度和 0.48 秒飞行时间编排，脚底最高约 28 cm。这些是预设运动学轨迹，不是动力学求解或 Apollo 真机控制策略。切换动作时混合骨盆和脚底目标后再解腿部角度；复位会精确恢复基座位置和全部关节，避免累积位移。
 
-控件在 [`motion-controls.js`](./motion-controls.js)，样式在 [`motion.css`](./motion.css)。`node ./apollo-lab/test-motion.mjs` 检查关节绑定、限位、脚底轨迹与渲染层级的一致性、交替支撑、腾空高度、周期衔接、帧率独立性及基座复位；`node ./apollo-lab/verify-motion.mjs` 检查离线网页、六组动作控件、进度条移除、原有拆解/剖切、手机布局及减少动态效果偏好。`node ./apollo-lab/build.mjs` 同步生成中文命名页面与根目录 `index.html`。
+控件在 [`motion-controls.js`](./motion-controls.js)，控件样式在 [`motion.css`](./motion.css)。`npm test` 检查关节绑定、限位、脚底轨迹与渲染层级的一致性、交替支撑、腾空高度、周期衔接、帧率独立性及基座复位；`npm run test:ui` 检查离线网页、六组动作控件、进度条移除、拆解/剖切、帮助对话框键盘焦点、视角复位、320–1920px 布局及减少动态效果偏好。
+
+## 纯前端页面架构
+
+界面结构独立存放于 [`template.html`](./template.html)，全局设计样式在 [`ui.css`](./ui.css)，不再从上一次生成的 HTML 中提取并叠加覆盖样式。浅灰模型视窗占据桌面主体，右侧白色面板依次提供动作控制、可折叠的手动关节面板和结构标签页；手机页面按模型、控制、结构信息顺序单列显示。动作进度条保持移除。
+
+项目通过 `package.json` 与锁文件声明 Three.js、esbuild 和 Playwright，无需指向开发者本机的工具目录。`npm ci` 安装开发依赖后，`npm run build` 将 JavaScript、CSS 和压缩 GLB 全部嵌入 `dist/index.html`，并同步根目录的两份 HTML。生成页面直接在浏览器运行，不需要后端、数据库、远程 API 或 CDN，也支持 `file://` 离线打开。`npm run preview` 仅提供本地静态预览，部署时直接发布 `dist/` 即可。
 
 ## 爆炸图怎么做
 

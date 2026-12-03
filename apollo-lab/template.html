@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f8">
+  <meta name="description" content="在浏览器中探索 Apollo 人形机器人：播放走路与跳跃动作，调整关节，拆开外壳观察结构。纯前端运行，无需登录。">
+  <title>Apollo · 机器人模型实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f5bea'/%3E%3Cpath d='M17 46 29 18h6l12 28M23 35h18' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>/* APP_STYLES */</style>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳转到模型</a>
+  <div class="app">
+    <header class="app-header">
+      <a class="brand" href="#workspace" aria-label="Apollo 模型实验室首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path d="m10 26 7-17h2l7 17m-13-6h10" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>Apollo</strong><span class="brand-divider"></span><span class="brand-description">机器人模型实验室</span></span>
+      </a>
+      <nav class="header-links" aria-label="项目链接">
+        <button type="button" class="text-button" id="helpOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .3c0 1.8-2.5 2-2.5 3.7m0 3h.01"/></svg><span>使用说明</span></button>
+        <a class="source-link" href="https://github.com/gpy-04/apollo-robot-explainer" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.6-.5-2.2 3.3-.4 6.5-1.6 6.5-7.2 0-1.6-.6-2.8-1.6-3.8.2-.4.7-1.9-.2-3.6 0 0-1.3-.4-4.1 1.5a14 14 0 0 0-7.4 0C4.9.6 3.6 1 3.6 1c-.9 1.7-.4 3.2-.2 3.6C2.4 5.6 1.8 6.8 1.8 8.4c0 5.6 3.2 6.8 6.5 7.2-.5.5-.6 1.2-.6 2.2v3.5" transform="translate(1 1) scale(.91)"/></svg><span>GitHub</span></a>
+      </nav>
+    </header>
+
+    <main id="workspace" tabindex="-1">
+      <section class="center" aria-label="Apollo 三维模型">
+        <div class="workspace-heading">
+          <div><h1>Apollo <span>人形机器人</span></h1><p>看清结构，让每个关节动起来。</p></div>
+          <button class="text-button tour-button" type="button" id="tourBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>结构导览</button>
+        </div>
+        <div class="stage-shell">
+          <div class="stage-top">
+            <div class="stage-actions" role="group" aria-label="机器人模型显示">
+              <button type="button" class="action selected" data-mode="model" aria-pressed="true">整机</button>
+              <button type="button" class="action" data-mode="xray" aria-pressed="false">剖切</button>
+              <button type="button" class="action" data-mode="explode" aria-pressed="false">拆解</button>
+            </div>
+            <span class="model-badge">32 个可动关节</span>
+          </div>
+          <div class="stage-tag"><b id="viewModeLabel">整机模型</b><span id="stageTitle">拖动旋转，点选部件</span></div>
+          <div class="model-view" id="modelView"></div>
+          <div class="viewport-bottom"><p class="model-caption" id="modelCaption">拖动旋转 · 滚轮缩放 · 点选部件</p><button class="view-reset" type="button" id="viewReset" aria-label="重置模型视角" title="重置视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg><span>重置视角</span></button></div>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="模型控制与结构说明">
+        <div id="motionMount"></div>
+        <div id="jointMount"></div>
+        <section class="structure-panel" aria-labelledby="structureTitle">
+          <div class="section-heading"><h2 id="structureTitle">结构探索</h2><span>点选模型查看</span></div>
+          <nav class="chain" aria-label="机器人系统">
+            <button type="button" class="chain-step active" data-topic="overview" aria-pressed="true">概览</button>
+            <button type="button" class="chain-step" data-topic="senses" aria-pressed="false">感知</button>
+            <button type="button" class="chain-step" data-topic="brain" aria-pressed="false">控制</button>
+            <button type="button" class="chain-step" data-topic="power" aria-pressed="false">躯干</button>
+            <button type="button" class="chain-step" data-topic="joints" aria-pressed="false">关节</button>
+          </nav>
+          <div class="inspect-head"><h3 id="inspectTitle">Apollo 人形机器人</h3></div>
+          <p class="inspect-summary" id="inspectSummary">32 个关节沿原始运动链连接，协同完成每个动作。</p>
+          <details class="model-details"><summary>了解内部结构</summary><div class="fact-list" id="factList"></div></details>
+          <p class="try-box" id="tryText">选择动作，或展开关节面板自行调整。</p>
+        </section>
+        <p class="accuracy-note">动作是预设运动学演示，未模拟动力学与自平衡。</p>
+      </aside>
+    </main>
+
+    <footer class="app-footer"><span>Apptronik Apollo <span class="footer-separator">/</span> 交互结构模型</span><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo" target="_blank" rel="noreferrer">模型来源 · Apache 2.0 <span aria-hidden="true">↗</span></a></footer>
+  </div>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-heading"><h2 id="helpTitle">开始探索</h2><button type="button" class="icon-button" id="helpClose" aria-label="关闭使用说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <p class="dialog-intro">模型和动作都在你的浏览器中运行。</p>
+    <dl class="help-list"><div><dt>观察模型</dt><dd>拖动旋转，滚轮缩放；触屏用单指旋转、双指缩放。</dd></div><div><dt>播放动作</dt><dd>选择走路、起跳或其他动作。可以暂停、调速，也可以关闭循环。</dd></div><div><dt>调整关节</dt><dd>展开「手动调关节」，选择关节后拖动角度滑块。</dd></div><div><dt>查看结构</dt><dd>「剖切」查看躯干内部，「拆解」逐片打开外壳；点击「整机」返回。</dd></div></dl>
+    <div class="help-note">无需登录，无后端服务；下载后的单个 HTML 文件也能离线打开。</div>
+    <button type="button" class="primary-button" id="helpDone">开始体验</button>
+  </dialog>
+  <noscript><p class="noscript">请启用 JavaScript 以查看交互机器人模型。</p></noscript>
+  <!-- APP_SCRIPTS -->
+</body>
+</html>
