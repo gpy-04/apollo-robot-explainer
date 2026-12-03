@@ -61,10 +61,10 @@ function applyVisualMode(mode){
     material.emissive.set(revealCore?'#174c47':'#000000');material.emissiveIntensity=revealCore?.48:0;material.needsUpdate=true;
   }
 }
-function startPerspectiveShot(){
+function startPerspectiveShot(preserveHome=false){
   if(!robot)return;
   clearTimeout(cutawayOverlayTimer);cinematicOverlay.classList.remove('is-settled');cinematicOverlay.classList.add('is-active');
-  perspectiveHome={position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};
+  if(!preserveHome||!perspectiveHome)perspectiveHome={position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov};
   const shell=meshes.find(m=>m.userData.bodyName==='torso_link');const focus=shell? shell.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(shell.matrixWorld):new THREE.Vector3(0,1.26,0);
   const startOffset=camera.position.clone().sub(controls.target),spherical=new THREE.Spherical().setFromVector3(startOffset);
   const endSpherical=new THREE.Spherical(Math.max(modelHeight*1.08,1.9),1.38,spherical.theta+.42),endPosition=focus.clone().add(new THREE.Vector3().setFromSpherical(endSpherical));
@@ -78,9 +78,16 @@ function startPerspectiveReturn(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   cameraFlight={kind:'out',elapsed:0,duration:reduced?.01:1.25,startPosition:camera.position.clone(),startTarget:controls.target.clone(),startFov:camera.fov,endPosition:perspectiveHome.position.clone(),endTarget:perspectiveHome.target.clone(),endFov:perspectiveHome.fov,startClip:sectionPlane.constant,endClip:.28};
 }
+function replayPerspectiveShot(){
+  if(!perspectiveHome||cameraFlight)return;
+  clearTimeout(cutawayOverlayTimer);controls.enabled=false;
+  cameraFlight={kind:'replay-out',elapsed:0,duration:1.15,startPosition:camera.position.clone(),startTarget:controls.target.clone(),startFov:camera.fov,endPosition:perspectiveHome.position.clone(),endTarget:perspectiveHome.target.clone(),endFov:perspectiveHome.fov,startClip:sectionPlane.constant,endClip:.28};
+}
 function finishCameraFlight(){
   if(!cameraFlight)return;
-  const flight=cameraFlight;camera.position.copy(flight.endPosition);controls.target.copy(flight.endTarget);camera.fov=flight.endFov??flight.startFov;camera.updateProjectionMatrix();camera.lookAt(controls.target);sectionPlane.constant=flight.endClip;cameraFlight=null;controls.enabled=true;
+  const flight=cameraFlight;camera.position.copy(flight.endPosition);controls.target.copy(flight.endTarget);camera.fov=flight.endFov??flight.startFov;camera.updateProjectionMatrix();camera.lookAt(controls.target);sectionPlane.constant=flight.endClip;cameraFlight=null;
+  if(flight.kind==='replay-out'){controls.enabled=false;cinematicOverlay.classList.remove('is-settled');startPerspectiveShot(true);return;}
+  controls.enabled=true;
   if(flight.kind==='out'){applyVisualMode(activeMode);perspectiveHome=null;cinematicOverlay.classList.remove('is-active','is-settled');}
   else{cinematicOverlay.classList.add('is-settled');cutawayOverlayTimer=setTimeout(()=>cinematicOverlay.classList.remove('is-active','is-settled'),1100);}
 }
@@ -96,7 +103,7 @@ function animateCameraFlight(dt){
   if(t>=1)finishCameraFlight();
 }
 function setMode(mode){
-  const previousMode=activeMode;if(mode===previousMode)return;activeMode=mode;
+  const previousMode=activeMode;if(mode===previousMode){if(mode==='xray'&&!cameraFlight)replayPerspectiveShot();return;}activeMode=mode;
   if(mode==='explode'&&(previousMode!=='explode'||explodeProgress>=explodeSpecs.length-.01)){explodeProgress=0;explodeTarget=explodeSpecs.length;autoSequence=true;}
   else if(mode!=='explode'){explodeTarget=0;autoSequence=false;}
   $('diagram').classList.toggle('exploded',mode==='explode');
