@@ -1,0 +1,4952 @@
+{
+  "source": {
+    "repository": "google-deepmind/mujoco_menagerie",
+    "directory": "apptronik_apollo",
+    "mjcf": "apollo-mujoco-assets/apptronik_apollo.xml",
+    "displayImage": "apollo-mujoco-assets/apptronik_apollo.png",
+    "license": "Apache-2.0"
+  },
+  "units": {
+    "position": "m",
+    "jointAngle": "rad",
+    "angleDisplay": "deg",
+    "meshScale": "dimensionless"
+  },
+  "frames": {
+    "source": "MuJoCo model frame is Z-up, right-handed; geom and joint axes are body-local.",
+    "viewer": "Three.js scene frame is Y-up.",
+    "conversionQuaternionXYZW": [
+      -0.7071068,
+      0.0,
+      0.0,
+      0.7071068
+    ],
+    "eulerSequence": "ZYX"
+  },
+  "model": {
+    "sourceMeshFiles": 44,
+    "sourceTriangles": 1424169,
+    "bodyCount": 36,
+    "jointCountIncludingFreeBase": 33,
+    "positionActuatorCount": 32,
+    "qposCount": 39,
+    "dofCount": 38,
+    "visualMeshInstances": 60,
+    "visualFrameNestingCount": 8,
+    "collisionGeomCountInMjcf": 18,
+    "collisionGeomTypes": {
+      "box": 4,
+      "capsule": 14
+    },
+    "collisionIncludedInViewerGlb": false,
+    "glbBytes": 22833544,
+    "glbNodeCount": 165,
+    "glbMeshVariants": 88,
+    "glbAnimationClipCount": 0,
+    "glbRootNodes": [
+      "Apollo · MJCF 原始坐标系（Z-up）"
+    ],
+    "glbMaterials": [
+      "Apollo · 铝合金外壳",
+      "Apollo · 深色关节结构"
+    ]
+  },
+  "canonicalKeyframe": {
+    "name": "stand",
+    "basePosition": [
+      0.0,
+      0.0,
+      1.01597
+    ],
+    "baseQuaternionWXYZ": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "qpos": [
+      0.0,
+      0.0,
+      1.01597,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      -0.4,
+      0.0,
+      0.0,
+      0.0,
+      -0.2,
+      0.0,
+      0.1,
+      -0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.08,
+      0.1,
+      -0.477,
+      1.033,
+      -0.03,
+      -0.58,
+      -0.08,
+      -0.1,
+      -0.477,
+      1.033,
+      0.03,
+      -0.58
+    ],
+    "jointAnglesDegrees": {
+      "torso_yaw": 0.0,
+      "torso_roll": 0.0,
+      "torso_pitch": 0.0,
+      "neck_yaw": 0.0,
+      "neck_roll": 0.0,
+      "neck_pitch": 0.0,
+      "l_shoulder_aa": 11.459,
+      "l_shoulder_ie": 0.0,
+      "l_shoulder_fe": 5.73,
+      "l_elbow_fe": -22.918,
+      "l_wrist_roll": 0.0,
+      "l_wrist_yaw": 0.0,
+      "l_wrist_pitch": 0.0,
+      "r_shoulder_aa": -11.459,
+      "r_shoulder_ie": 0.0,
+      "r_shoulder_fe": 5.73,
+      "r_elbow_fe": -22.918,
+      "r_wrist_roll": 0.0,
+      "r_wrist_yaw": 0.0,
+      "r_wrist_pitch": 0.0,
+      "l_hip_ie": 4.584,
+      "l_hip_aa": 5.73,
+      "l_hip_fe": -27.33,
+      "l_knee_fe": 59.187,
+      "l_ankle_ie": -1.719,
+      "l_ankle_pd": -33.232,
+      "r_hip_ie": -4.584,
+      "r_hip_aa": -5.73,
+      "r_hip_fe": -27.33,
+      "r_knee_fe": 59.187,
+      "r_ankle_ie": 1.719,
+      "r_ankle_pd": -33.232
+    }
+  },
+  "subsystems": {
+    "torso": [
+      "torso_yaw",
+      "torso_roll",
+      "torso_pitch"
+    ],
+    "headNeck": [
+      "neck_yaw",
+      "neck_roll",
+      "neck_pitch"
+    ],
+    "leftArm": [
+      "l_shoulder_aa",
+      "l_shoulder_ie",
+      "l_shoulder_fe",
+      "l_elbow_fe",
+      "l_wrist_roll",
+      "l_wrist_yaw",
+      "l_wrist_pitch"
+    ],
+    "rightArm": [
+      "r_shoulder_aa",
+      "r_shoulder_ie",
+      "r_shoulder_fe",
+      "r_elbow_fe",
+      "r_wrist_roll",
+      "r_wrist_yaw",
+      "r_wrist_pitch"
+    ],
+    "leftLeg": [
+      "l_hip_ie",
+      "l_hip_aa",
+      "l_hip_fe",
+      "l_knee_fe",
+      "l_ankle_ie",
+      "l_ankle_pd"
+    ],
+    "rightLeg": [
+      "r_hip_ie",
+      "r_hip_aa",
+      "r_hip_fe",
+      "r_knee_fe",
+      "r_ankle_ie",
+      "r_ankle_pd"
+    ],
+    "unclassified": []
+  },
+  "sourceAssets": [
+    {
+      "file": "neck_mount_fix_link.stl",
+      "modelName": "neck_mount_fix_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "neck_yaw_link.stl",
+      "modelName": "neck_yaw_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "afh_2_1_link.stl",
+      "modelName": "afh_2_1_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "torso_link.stl",
+      "modelName": "torso_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "battery_mount_fix.stl",
+      "modelName": "battery_mount_fix",
+      "geomInstances": 1
+    },
+    {
+      "file": "torso_pitch_link.stl",
+      "modelName": "torso_pitch_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "torso_roll_link.stl",
+      "modelName": "torso_roll_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "pelvis_link.stl",
+      "modelName": "pelvis_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_shoulder_aa_link.stl",
+      "modelName": "l_shoulder_aa_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_shoulder_ie_link.stl",
+      "modelName": "l_shoulder_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_shoulder_fe_link.stl",
+      "modelName": "l_shoulder_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_elbow_fe_link.stl",
+      "modelName": "l_elbow_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_wrist_roll_link.stl",
+      "modelName": "l_wrist_roll_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_wrist_yaw_link.stl",
+      "modelName": "l_wrist_yaw_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_wrist_pitch_link.stl",
+      "modelName": "l_wrist_pitch_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/wrist_adapter.STL",
+      "modelName": "wrist_adapter",
+      "geomInstances": 2
+    },
+    {
+      "file": "ability_hand/wristmesh.STL",
+      "modelName": "wristmesh",
+      "geomInstances": 2
+    },
+    {
+      "file": "ability_hand/FB_palm_ref.STL",
+      "modelName": "FB_palm_ref",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/idx-F1.STL",
+      "modelName": "idx-F1",
+      "geomInstances": 8
+    },
+    {
+      "file": "ability_hand/idx-F2.STL",
+      "modelName": "idx-F2",
+      "geomInstances": 8
+    },
+    {
+      "file": "ability_hand/thumb-F1.STL",
+      "modelName": "thumb-F1",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/thumb-F2-left.STL",
+      "modelName": "thumb-F2-left",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_shoulder_aa_link.stl",
+      "modelName": "r_shoulder_aa_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_shoulder_ie_link.stl",
+      "modelName": "r_shoulder_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_shoulder_fe_link.stl",
+      "modelName": "r_shoulder_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_elbow_fe_link.stl",
+      "modelName": "r_elbow_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_wrist_roll_link.stl",
+      "modelName": "r_wrist_roll_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_wrist_yaw_link.stl",
+      "modelName": "r_wrist_yaw_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_wrist_pitch_link.stl",
+      "modelName": "r_wrist_pitch_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/FB_palm_ref_MIR.STL",
+      "modelName": "FB_palm_ref_MIR",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/thumb-F1-MIR.STL",
+      "modelName": "thumb-F1-MIR",
+      "geomInstances": 1
+    },
+    {
+      "file": "ability_hand/thumb-F2-right.STL",
+      "modelName": "thumb-F2-right",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_hip_ie_link.stl",
+      "modelName": "l_hip_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_hip_aa_link.stl",
+      "modelName": "l_hip_aa_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_hip_fe_link.stl",
+      "modelName": "l_hip_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_knee_fe_link.stl",
+      "modelName": "l_knee_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_ankle_ie_link.stl",
+      "modelName": "l_ankle_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "l_foot_link.stl",
+      "modelName": "l_foot_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_hip_ie_link.stl",
+      "modelName": "r_hip_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_hip_aa_link.stl",
+      "modelName": "r_hip_aa_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_hip_fe_link.stl",
+      "modelName": "r_hip_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_knee_fe_link.stl",
+      "modelName": "r_knee_fe_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_ankle_ie_link.stl",
+      "modelName": "r_ankle_ie_link",
+      "geomInstances": 1
+    },
+    {
+      "file": "r_foot_link.stl",
+      "modelName": "r_foot_link",
+      "geomInstances": 1
+    }
+  ],
+  "joints": [
+    {
+      "name": "floating_base",
+      "type": "free",
+      "body": "base_link",
+      "bodyPath": "base_link",
+      "qposAddress": 0,
+      "qposWidth": 7,
+      "dofAddress": 0,
+      "dofWidth": 6,
+      "axisBodyLocal": null,
+      "positionRangeRad": null,
+      "positionRangeDeg": null,
+      "canonicalPositionRad": null,
+      "canonicalPositionDeg": null,
+      "canonicalQpos": [
+        0.0,
+        0.0,
+        1.01597,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "limited": false,
+      "damping": 0.0,
+      "frictionLoss": 0.0,
+      "armature": 0.0
+    },
+    {
+      "name": "torso_yaw",
+      "type": "hinge",
+      "body": "torso_roll_link",
+      "bodyPath": "base_link/torso_roll_link",
+      "qposAddress": 7,
+      "qposWidth": 1,
+      "dofAddress": 6,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "positionRangeRad": [
+        -0.829031,
+        0.829031
+      ],
+      "positionRangeDeg": [
+        -47.5,
+        47.5
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 200.0,
+      "frictionLoss": 0.7,
+      "armature": 0.231424,
+      "actuator": {
+        "name": "torso_yaw",
+        "type": "position",
+        "joint": "torso_yaw",
+        "kp": 500.0,
+        "controlRangeRad": [
+          -0.829031,
+          0.829031
+        ],
+        "controlRangeDeg": [
+          -47.5,
+          47.5
+        ],
+        "forceRange": [
+          -120.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "name": "torso_roll",
+      "type": "hinge",
+      "body": "torso_pitch_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link",
+      "qposAddress": 8,
+      "qposWidth": 1,
+      "dofAddress": 7,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.20944,
+        0.20944
+      ],
+      "positionRangeDeg": [
+        -12.0,
+        12.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 165.0,
+      "frictionLoss": 4.53,
+      "armature": 1.56493,
+      "actuator": {
+        "name": "torso_roll",
+        "type": "position",
+        "joint": "torso_roll",
+        "kp": 2052.0,
+        "controlRangeRad": [
+          -0.20944,
+          0.20944
+        ],
+        "controlRangeDeg": [
+          -12.0,
+          12.0
+        ],
+        "forceRange": [
+          -414.0,
+          414.0
+        ]
+      }
+    },
+    {
+      "name": "torso_pitch",
+      "type": "hinge",
+      "body": "torso_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link",
+      "qposAddress": 9,
+      "qposWidth": 1,
+      "dofAddress": 8,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.305433,
+        1.35263
+      ],
+      "positionRangeDeg": [
+        -17.5,
+        77.5
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 142.0,
+      "frictionLoss": 13.15,
+      "armature": 0.970692,
+      "actuator": {
+        "name": "torso_pitch",
+        "type": "position",
+        "joint": "torso_pitch",
+        "kp": 1525.0,
+        "controlRangeRad": [
+          -0.305433,
+          1.35263
+        ],
+        "controlRangeDeg": [
+          -17.5,
+          77.5
+        ],
+        "forceRange": [
+          -315.0,
+          315.0
+        ]
+      }
+    },
+    {
+      "name": "neck_yaw",
+      "type": "hinge",
+      "body": "neck_yaw_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link",
+      "qposAddress": 10,
+      "qposWidth": 1,
+      "dofAddress": 9,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "positionRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 15.0,
+      "frictionLoss": 0.0,
+      "armature": 0.0368,
+      "actuator": {
+        "name": "neck_yaw",
+        "type": "position",
+        "joint": "neck_yaw",
+        "kp": 28.0,
+        "controlRangeRad": [
+          -1.65806,
+          1.65806
+        ],
+        "controlRangeDeg": [
+          -95.0,
+          95.0
+        ],
+        "forceRange": [
+          -10.6,
+          10.6
+        ]
+      }
+    },
+    {
+      "name": "neck_roll",
+      "type": "hinge",
+      "body": "neck_roll_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link",
+      "qposAddress": 11,
+      "qposWidth": 1,
+      "dofAddress": 10,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.785398,
+        0.785398
+      ],
+      "positionRangeDeg": [
+        -45.0,
+        45.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.00305531,
+      "actuator": {
+        "name": "neck_roll",
+        "type": "position",
+        "joint": "neck_roll",
+        "kp": 9.0,
+        "controlRangeRad": [
+          -0.785398,
+          0.785398
+        ],
+        "controlRangeDeg": [
+          -45.0,
+          45.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "neck_pitch",
+      "type": "hinge",
+      "body": "neck_pitch_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link/neck_pitch_link",
+      "qposAddress": 12,
+      "qposWidth": 1,
+      "dofAddress": 11,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.261799,
+        0.523599
+      ],
+      "positionRangeDeg": [
+        -15.0,
+        30.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.00256298,
+      "actuator": {
+        "name": "neck_pitch",
+        "type": "position",
+        "joint": "neck_pitch",
+        "kp": 8.0,
+        "controlRangeRad": [
+          -0.261799,
+          0.523599
+        ],
+        "controlRangeDeg": [
+          -15.0,
+          30.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "l_shoulder_aa",
+      "type": "hinge",
+      "body": "l_shoulder_aa_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link",
+      "qposAddress": 13,
+      "qposWidth": 1,
+      "dofAddress": 12,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.122173,
+        1.6057
+      ],
+      "positionRangeDeg": [
+        -7.0,
+        92.0
+      ],
+      "canonicalPositionRad": 0.2,
+      "canonicalPositionDeg": 11.459,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 26.0,
+      "frictionLoss": 2.0,
+      "armature": 0.0982771,
+      "actuator": {
+        "name": "l_shoulder_aa",
+        "type": "position",
+        "joint": "l_shoulder_aa",
+        "kp": 395.0,
+        "controlRangeRad": [
+          -0.122173,
+          1.6057
+        ],
+        "controlRangeDeg": [
+          -7.0,
+          92.0
+        ],
+        "forceRange": [
+          -78.0,
+          78.0
+        ]
+      }
+    },
+    {
+      "name": "l_shoulder_ie",
+      "type": "hinge",
+      "body": "l_shoulder_ie_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link",
+      "qposAddress": 14,
+      "qposWidth": 1,
+      "dofAddress": 13,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -0.471239,
+        0.471239
+      ],
+      "positionRangeDeg": [
+        -27.0,
+        27.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 35.0,
+      "frictionLoss": 1.48,
+      "armature": 0.0823104,
+      "actuator": {
+        "name": "l_shoulder_ie",
+        "type": "position",
+        "joint": "l_shoulder_ie",
+        "kp": 436.0,
+        "controlRangeRad": [
+          -0.471239,
+          0.471239
+        ],
+        "controlRangeDeg": [
+          -27.0,
+          27.0
+        ],
+        "forceRange": [
+          -67.0,
+          67.0
+        ]
+      }
+    },
+    {
+      "name": "l_shoulder_fe",
+      "type": "hinge",
+      "body": "l_shoulder_fe_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link",
+      "qposAddress": 15,
+      "qposWidth": 1,
+      "dofAddress": 14,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -2.18166,
+        0.610865
+      ],
+      "positionRangeDeg": [
+        -125.0,
+        35.0
+      ],
+      "canonicalPositionRad": 0.1,
+      "canonicalPositionDeg": 5.73,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 18.0,
+      "frictionLoss": 1.94,
+      "armature": 0.112768,
+      "actuator": {
+        "name": "l_shoulder_fe",
+        "type": "position",
+        "joint": "l_shoulder_fe",
+        "kp": 214.0,
+        "controlRangeRad": [
+          -2.18166,
+          0.610865
+        ],
+        "controlRangeDeg": [
+          -125.0,
+          35.0
+        ],
+        "forceRange": [
+          -114.0,
+          114.0
+        ]
+      }
+    },
+    {
+      "name": "l_elbow_fe",
+      "type": "hinge",
+      "body": "l_elbow_fe_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link",
+      "qposAddress": 16,
+      "qposWidth": 1,
+      "dofAddress": 15,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -2.61799,
+        0.174533
+      ],
+      "positionRangeDeg": [
+        -150.0,
+        10.0
+      ],
+      "canonicalPositionRad": -0.4,
+      "canonicalPositionDeg": -22.918,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 17.0,
+      "frictionLoss": 2.55,
+      "armature": 0.102645,
+      "actuator": {
+        "name": "l_elbow_fe",
+        "type": "position",
+        "joint": "l_elbow_fe",
+        "kp": 200.0,
+        "controlRangeRad": [
+          -2.61799,
+          0.174533
+        ],
+        "controlRangeDeg": [
+          -150.0,
+          10.0
+        ],
+        "forceRange": [
+          -114.0,
+          114.0
+        ]
+      }
+    },
+    {
+      "name": "l_wrist_roll",
+      "type": "hinge",
+      "body": "l_wrist_roll_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link",
+      "qposAddress": 17,
+      "qposWidth": 1,
+      "dofAddress": 16,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "positionRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 15.0,
+      "frictionLoss": 0.0,
+      "armature": 0.0368,
+      "actuator": {
+        "name": "l_wrist_roll",
+        "type": "position",
+        "joint": "l_wrist_roll",
+        "kp": 47.0,
+        "controlRangeRad": [
+          -1.65806,
+          1.65806
+        ],
+        "controlRangeDeg": [
+          -95.0,
+          95.0
+        ],
+        "forceRange": [
+          -10.6,
+          10.6
+        ]
+      }
+    },
+    {
+      "name": "l_wrist_yaw",
+      "type": "hinge",
+      "body": "l_wrist_yaw_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link/l_wrist_yaw_link",
+      "qposAddress": 18,
+      "qposWidth": 1,
+      "dofAddress": 17,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.698,
+        0.698
+      ],
+      "positionRangeDeg": [
+        -39.992,
+        39.992
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.00329371,
+      "actuator": {
+        "name": "l_wrist_yaw",
+        "type": "position",
+        "joint": "l_wrist_yaw",
+        "kp": 20.0,
+        "controlRangeRad": [
+          -0.785398,
+          0.785398
+        ],
+        "controlRangeDeg": [
+          -45.0,
+          45.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "l_wrist_pitch",
+      "type": "hinge",
+      "body": "l_wrist_pitch_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link/l_wrist_yaw_link/l_wrist_pitch_link",
+      "qposAddress": 19,
+      "qposWidth": 1,
+      "dofAddress": 18,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.75,
+        1.588
+      ],
+      "positionRangeDeg": [
+        -42.972,
+        90.986
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.00288074,
+      "actuator": {
+        "name": "l_wrist_pitch",
+        "type": "position",
+        "joint": "l_wrist_pitch",
+        "kp": 18.0,
+        "controlRangeRad": [
+          -0.837758,
+          1.67552
+        ],
+        "controlRangeDeg": [
+          -48.0,
+          96.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "r_shoulder_aa",
+      "type": "hinge",
+      "body": "r_shoulder_aa_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link",
+      "qposAddress": 20,
+      "qposWidth": 1,
+      "dofAddress": 19,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.6057,
+        0.122173
+      ],
+      "positionRangeDeg": [
+        -92.0,
+        7.0
+      ],
+      "canonicalPositionRad": -0.2,
+      "canonicalPositionDeg": -11.459,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 26.0,
+      "frictionLoss": 2.0,
+      "armature": 0.098338,
+      "actuator": {
+        "name": "r_shoulder_aa",
+        "type": "position",
+        "joint": "r_shoulder_aa",
+        "kp": 395.0,
+        "controlRangeRad": [
+          -1.6057,
+          0.122173
+        ],
+        "controlRangeDeg": [
+          -92.0,
+          7.0
+        ],
+        "forceRange": [
+          -78.0,
+          78.0
+        ]
+      }
+    },
+    {
+      "name": "r_shoulder_ie",
+      "type": "hinge",
+      "body": "r_shoulder_ie_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link",
+      "qposAddress": 21,
+      "qposWidth": 1,
+      "dofAddress": 20,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -0.471239,
+        0.471239
+      ],
+      "positionRangeDeg": [
+        -27.0,
+        27.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 35.0,
+      "frictionLoss": 1.48,
+      "armature": 0.0823191,
+      "actuator": {
+        "name": "r_shoulder_ie",
+        "type": "position",
+        "joint": "r_shoulder_ie",
+        "kp": 436.0,
+        "controlRangeRad": [
+          -0.471239,
+          0.471239
+        ],
+        "controlRangeDeg": [
+          -27.0,
+          27.0
+        ],
+        "forceRange": [
+          -67.0,
+          67.0
+        ]
+      }
+    },
+    {
+      "name": "r_shoulder_fe",
+      "type": "hinge",
+      "body": "r_shoulder_fe_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link",
+      "qposAddress": 22,
+      "qposWidth": 1,
+      "dofAddress": 21,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -2.18166,
+        0.610865
+      ],
+      "positionRangeDeg": [
+        -125.0,
+        35.0
+      ],
+      "canonicalPositionRad": 0.1,
+      "canonicalPositionDeg": 5.73,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 18.0,
+      "frictionLoss": 1.94,
+      "armature": 0.112768,
+      "actuator": {
+        "name": "r_shoulder_fe",
+        "type": "position",
+        "joint": "r_shoulder_fe",
+        "kp": 214.0,
+        "controlRangeRad": [
+          -2.18166,
+          0.610865
+        ],
+        "controlRangeDeg": [
+          -125.0,
+          35.0
+        ],
+        "forceRange": [
+          -114.0,
+          114.0
+        ]
+      }
+    },
+    {
+      "name": "r_elbow_fe",
+      "type": "hinge",
+      "body": "r_elbow_fe_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link",
+      "qposAddress": 23,
+      "qposWidth": 1,
+      "dofAddress": 22,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -2.61799,
+        0.174533
+      ],
+      "positionRangeDeg": [
+        -150.0,
+        10.0
+      ],
+      "canonicalPositionRad": -0.4,
+      "canonicalPositionDeg": -22.918,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 17.0,
+      "frictionLoss": 2.55,
+      "armature": 0.102645,
+      "actuator": {
+        "name": "r_elbow_fe",
+        "type": "position",
+        "joint": "r_elbow_fe",
+        "kp": 200.0,
+        "controlRangeRad": [
+          -2.61799,
+          0.174533
+        ],
+        "controlRangeDeg": [
+          -150.0,
+          10.0
+        ],
+        "forceRange": [
+          -114.0,
+          114.0
+        ]
+      }
+    },
+    {
+      "name": "r_wrist_roll",
+      "type": "hinge",
+      "body": "r_wrist_roll_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link",
+      "qposAddress": 24,
+      "qposWidth": 1,
+      "dofAddress": 23,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "positionRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 15.0,
+      "frictionLoss": 0.0,
+      "armature": 0.0368,
+      "actuator": {
+        "name": "r_wrist_roll",
+        "type": "position",
+        "joint": "r_wrist_roll",
+        "kp": 47.0,
+        "controlRangeRad": [
+          -1.65806,
+          1.65806
+        ],
+        "controlRangeDeg": [
+          -95.0,
+          95.0
+        ],
+        "forceRange": [
+          -10.6,
+          10.6
+        ]
+      }
+    },
+    {
+      "name": "r_wrist_yaw",
+      "type": "hinge",
+      "body": "r_wrist_yaw_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link/r_wrist_yaw_link",
+      "qposAddress": 25,
+      "qposWidth": 1,
+      "dofAddress": 24,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.698,
+        0.698
+      ],
+      "positionRangeDeg": [
+        -39.992,
+        39.992
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.0032937,
+      "actuator": {
+        "name": "r_wrist_yaw",
+        "type": "position",
+        "joint": "r_wrist_yaw",
+        "kp": 20.0,
+        "controlRangeRad": [
+          -0.785398,
+          0.785398
+        ],
+        "controlRangeDeg": [
+          -45.0,
+          45.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "r_wrist_pitch",
+      "type": "hinge",
+      "body": "r_wrist_pitch_link",
+      "bodyPath": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link/r_wrist_yaw_link/r_wrist_pitch_link",
+      "qposAddress": 26,
+      "qposWidth": 1,
+      "dofAddress": 25,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.588,
+        0.75
+      ],
+      "positionRangeDeg": [
+        -90.986,
+        42.972
+      ],
+      "canonicalPositionRad": 0.0,
+      "canonicalPositionDeg": 0.0,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 3.0,
+      "frictionLoss": 0.0,
+      "armature": 0.00288075,
+      "actuator": {
+        "name": "r_wrist_pitch",
+        "type": "position",
+        "joint": "r_wrist_pitch",
+        "kp": 18.0,
+        "controlRangeRad": [
+          -1.67552,
+          0.837758
+        ],
+        "controlRangeDeg": [
+          -96.0,
+          48.0
+        ],
+        "forceRange": [
+          -34.2,
+          34.2
+        ]
+      }
+    },
+    {
+      "name": "l_hip_ie",
+      "type": "hinge",
+      "body": "l_hip_ie_link",
+      "bodyPath": "base_link/l_hip_ie_link",
+      "qposAddress": 27,
+      "qposWidth": 1,
+      "dofAddress": 26,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -0.567232,
+        1.09083
+      ],
+      "positionRangeDeg": [
+        -32.5,
+        62.5
+      ],
+      "canonicalPositionRad": 0.08,
+      "canonicalPositionDeg": 4.584,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 171.0,
+      "frictionLoss": 7.95,
+      "armature": 0.231424,
+      "actuator": {
+        "name": "l_hip_ie",
+        "type": "position",
+        "joint": "l_hip_ie",
+        "kp": 595.0,
+        "controlRangeRad": [
+          -0.567232,
+          1.09083
+        ],
+        "controlRangeDeg": [
+          -32.5,
+          62.5
+        ],
+        "forceRange": [
+          -120.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "name": "l_hip_aa",
+      "type": "hinge",
+      "body": "l_hip_aa_link",
+      "bodyPath": "base_link/l_hip_ie_link/l_hip_aa_link",
+      "qposAddress": 28,
+      "qposWidth": 1,
+      "dofAddress": 27,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.218166,
+        0.741765
+      ],
+      "positionRangeDeg": [
+        -12.5,
+        42.5
+      ],
+      "canonicalPositionRad": 0.1,
+      "canonicalPositionDeg": 5.73,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 153.0,
+      "frictionLoss": 7.0,
+      "armature": 0.399395,
+      "actuator": {
+        "name": "l_hip_aa",
+        "type": "position",
+        "joint": "l_hip_aa",
+        "kp": 1880.0,
+        "controlRangeRad": [
+          -0.218166,
+          0.741765
+        ],
+        "controlRangeDeg": [
+          -12.5,
+          42.5
+        ],
+        "forceRange": [
+          -494.0,
+          494.0
+        ]
+      }
+    },
+    {
+      "name": "l_hip_fe",
+      "type": "hinge",
+      "body": "l_hip_fe_link",
+      "bodyPath": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link",
+      "qposAddress": 29,
+      "qposWidth": 1,
+      "dofAddress": 28,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.85005,
+        0.476475
+      ],
+      "positionRangeDeg": [
+        -106.0,
+        27.3
+      ],
+      "canonicalPositionRad": -0.477,
+      "canonicalPositionDeg": -27.33,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 92.0,
+      "frictionLoss": 21.06,
+      "armature": 0.187096,
+      "actuator": {
+        "name": "l_hip_fe",
+        "type": "position",
+        "joint": "l_hip_fe",
+        "kp": 1047.0,
+        "controlRangeRad": [
+          -1.85005,
+          0.476475
+        ],
+        "controlRangeDeg": [
+          -106.0,
+          27.3
+        ],
+        "forceRange": [
+          -342.0,
+          342.0
+        ]
+      }
+    },
+    {
+      "name": "l_knee_fe",
+      "type": "hinge",
+      "body": "l_knee_fe_link",
+      "bodyPath": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link",
+      "qposAddress": 30,
+      "qposWidth": 1,
+      "dofAddress": 29,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        0.0,
+        2.61799
+      ],
+      "positionRangeDeg": [
+        0.0,
+        150.0
+      ],
+      "canonicalPositionRad": 1.033,
+      "canonicalPositionDeg": 59.187,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 46.0,
+      "frictionLoss": 7.7,
+      "armature": 0.292264,
+      "actuator": {
+        "name": "l_knee_fe",
+        "type": "position",
+        "joint": "l_knee_fe",
+        "kp": 606.0,
+        "controlRangeRad": [
+          0.0,
+          2.61799
+        ],
+        "controlRangeDeg": [
+          0.0,
+          150.0
+        ],
+        "forceRange": [
+          -336.0,
+          336.0
+        ]
+      }
+    },
+    {
+      "name": "l_ankle_ie",
+      "type": "hinge",
+      "body": "l_ankle_ie_link",
+      "bodyPath": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link/l_ankle_ie_link",
+      "qposAddress": 31,
+      "qposWidth": 1,
+      "dofAddress": 30,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.654498,
+        0.305433
+      ],
+      "positionRangeDeg": [
+        -37.5,
+        17.5
+      ],
+      "canonicalPositionRad": -0.03,
+      "canonicalPositionDeg": -1.719,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 11.0,
+      "frictionLoss": 0.89,
+      "armature": 0.121874,
+      "actuator": {
+        "name": "l_ankle_ie",
+        "type": "position",
+        "joint": "l_ankle_ie",
+        "kp": 420.0,
+        "controlRangeRad": [
+          -0.654498,
+          0.305433
+        ],
+        "controlRangeDeg": [
+          -37.5,
+          17.5
+        ],
+        "forceRange": [
+          -120.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "name": "l_ankle_pd",
+      "type": "hinge",
+      "body": "l_foot_link",
+      "bodyPath": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link/l_ankle_ie_link/l_foot_link",
+      "qposAddress": 32,
+      "qposWidth": 1,
+      "dofAddress": 31,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.5708,
+        0.436332
+      ],
+      "positionRangeDeg": [
+        -90.0,
+        25.0
+      ],
+      "canonicalPositionRad": -0.58,
+      "canonicalPositionDeg": -33.232,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 21.0,
+      "frictionLoss": 1.87,
+      "armature": 0.205456,
+      "actuator": {
+        "name": "l_ankle_pd",
+        "type": "position",
+        "joint": "l_ankle_pd",
+        "kp": 882.0,
+        "controlRangeRad": [
+          -1.5708,
+          0.436332
+        ],
+        "controlRangeDeg": [
+          -90.0,
+          25.0
+        ],
+        "forceRange": [
+          -150.0,
+          150.0
+        ]
+      }
+    },
+    {
+      "name": "r_hip_ie",
+      "type": "hinge",
+      "body": "r_hip_ie_link",
+      "bodyPath": "base_link/r_hip_ie_link",
+      "qposAddress": 33,
+      "qposWidth": 1,
+      "dofAddress": 32,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "positionRangeRad": [
+        -1.09083,
+        0.567232
+      ],
+      "positionRangeDeg": [
+        -62.5,
+        32.5
+      ],
+      "canonicalPositionRad": -0.08,
+      "canonicalPositionDeg": -4.584,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 171.0,
+      "frictionLoss": 7.95,
+      "armature": 0.231424,
+      "actuator": {
+        "name": "r_hip_ie",
+        "type": "position",
+        "joint": "r_hip_ie",
+        "kp": 595.0,
+        "controlRangeRad": [
+          -1.09083,
+          0.567232
+        ],
+        "controlRangeDeg": [
+          -62.5,
+          32.5
+        ],
+        "forceRange": [
+          -120.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "name": "r_hip_aa",
+      "type": "hinge",
+      "body": "r_hip_aa_link",
+      "bodyPath": "base_link/r_hip_ie_link/r_hip_aa_link",
+      "qposAddress": 34,
+      "qposWidth": 1,
+      "dofAddress": 33,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.741765,
+        0.218166
+      ],
+      "positionRangeDeg": [
+        -42.5,
+        12.5
+      ],
+      "canonicalPositionRad": -0.1,
+      "canonicalPositionDeg": -5.73,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 153.0,
+      "frictionLoss": 7.0,
+      "armature": 0.399396,
+      "actuator": {
+        "name": "r_hip_aa",
+        "type": "position",
+        "joint": "r_hip_aa",
+        "kp": 1880.0,
+        "controlRangeRad": [
+          -0.741765,
+          0.218166
+        ],
+        "controlRangeDeg": [
+          -42.5,
+          12.5
+        ],
+        "forceRange": [
+          -494.0,
+          494.0
+        ]
+      }
+    },
+    {
+      "name": "r_hip_fe",
+      "type": "hinge",
+      "body": "r_hip_fe_link",
+      "bodyPath": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link",
+      "qposAddress": 35,
+      "qposWidth": 1,
+      "dofAddress": 34,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.85005,
+        0.476475
+      ],
+      "positionRangeDeg": [
+        -106.0,
+        27.3
+      ],
+      "canonicalPositionRad": -0.477,
+      "canonicalPositionDeg": -27.33,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 92.0,
+      "frictionLoss": 21.06,
+      "armature": 0.187096,
+      "actuator": {
+        "name": "r_hip_fe",
+        "type": "position",
+        "joint": "r_hip_fe",
+        "kp": 1047.0,
+        "controlRangeRad": [
+          -1.85005,
+          0.476475
+        ],
+        "controlRangeDeg": [
+          -106.0,
+          27.3
+        ],
+        "forceRange": [
+          -342.0,
+          342.0
+        ]
+      }
+    },
+    {
+      "name": "r_knee_fe",
+      "type": "hinge",
+      "body": "r_knee_fe_link",
+      "bodyPath": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link",
+      "qposAddress": 36,
+      "qposWidth": 1,
+      "dofAddress": 35,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        0.0,
+        2.61799
+      ],
+      "positionRangeDeg": [
+        0.0,
+        150.0
+      ],
+      "canonicalPositionRad": 1.033,
+      "canonicalPositionDeg": 59.187,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 46.0,
+      "frictionLoss": 7.7,
+      "armature": 0.292264,
+      "actuator": {
+        "name": "r_knee_fe",
+        "type": "position",
+        "joint": "r_knee_fe",
+        "kp": 606.0,
+        "controlRangeRad": [
+          0.0,
+          2.61799
+        ],
+        "controlRangeDeg": [
+          0.0,
+          150.0
+        ],
+        "forceRange": [
+          -336.0,
+          336.0
+        ]
+      }
+    },
+    {
+      "name": "r_ankle_ie",
+      "type": "hinge",
+      "body": "r_ankle_ie_link",
+      "bodyPath": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link/r_ankle_ie_link",
+      "qposAddress": 37,
+      "qposWidth": 1,
+      "dofAddress": 36,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -0.305433,
+        0.654498
+      ],
+      "positionRangeDeg": [
+        -17.5,
+        37.5
+      ],
+      "canonicalPositionRad": 0.03,
+      "canonicalPositionDeg": 1.719,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 11.0,
+      "frictionLoss": 0.89,
+      "armature": 0.121874,
+      "actuator": {
+        "name": "r_ankle_ie",
+        "type": "position",
+        "joint": "r_ankle_ie",
+        "kp": 420.0,
+        "controlRangeRad": [
+          -0.305433,
+          0.654498
+        ],
+        "controlRangeDeg": [
+          -17.5,
+          37.5
+        ],
+        "forceRange": [
+          -120.0,
+          120.0
+        ]
+      }
+    },
+    {
+      "name": "r_ankle_pd",
+      "type": "hinge",
+      "body": "r_foot_link",
+      "bodyPath": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link/r_ankle_ie_link/r_foot_link",
+      "qposAddress": 38,
+      "qposWidth": 1,
+      "dofAddress": 37,
+      "dofWidth": 1,
+      "axisBodyLocal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "positionRangeRad": [
+        -1.5708,
+        0.436332
+      ],
+      "positionRangeDeg": [
+        -90.0,
+        25.0
+      ],
+      "canonicalPositionRad": -0.58,
+      "canonicalPositionDeg": -33.232,
+      "canonicalQpos": null,
+      "limited": true,
+      "damping": 21.0,
+      "frictionLoss": 1.87,
+      "armature": 0.205456,
+      "actuator": {
+        "name": "r_ankle_pd",
+        "type": "position",
+        "joint": "r_ankle_pd",
+        "kp": 882.0,
+        "controlRangeRad": [
+          -1.5708,
+          0.436332
+        ],
+        "controlRangeDeg": [
+          -90.0,
+          25.0
+        ],
+        "forceRange": [
+          -150.0,
+          150.0
+        ]
+      }
+    }
+  ],
+  "actuators": [
+    {
+      "name": "torso_yaw",
+      "type": "position",
+      "joint": "torso_yaw",
+      "kp": 500.0,
+      "controlRangeRad": [
+        -0.829031,
+        0.829031
+      ],
+      "controlRangeDeg": [
+        -47.5,
+        47.5
+      ],
+      "forceRange": [
+        -120.0,
+        120.0
+      ]
+    },
+    {
+      "name": "torso_roll",
+      "type": "position",
+      "joint": "torso_roll",
+      "kp": 2052.0,
+      "controlRangeRad": [
+        -0.20944,
+        0.20944
+      ],
+      "controlRangeDeg": [
+        -12.0,
+        12.0
+      ],
+      "forceRange": [
+        -414.0,
+        414.0
+      ]
+    },
+    {
+      "name": "torso_pitch",
+      "type": "position",
+      "joint": "torso_pitch",
+      "kp": 1525.0,
+      "controlRangeRad": [
+        -0.305433,
+        1.35263
+      ],
+      "controlRangeDeg": [
+        -17.5,
+        77.5
+      ],
+      "forceRange": [
+        -315.0,
+        315.0
+      ]
+    },
+    {
+      "name": "neck_yaw",
+      "type": "position",
+      "joint": "neck_yaw",
+      "kp": 28.0,
+      "controlRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "controlRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "forceRange": [
+        -10.6,
+        10.6
+      ]
+    },
+    {
+      "name": "neck_roll",
+      "type": "position",
+      "joint": "neck_roll",
+      "kp": 9.0,
+      "controlRangeRad": [
+        -0.785398,
+        0.785398
+      ],
+      "controlRangeDeg": [
+        -45.0,
+        45.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "neck_pitch",
+      "type": "position",
+      "joint": "neck_pitch",
+      "kp": 8.0,
+      "controlRangeRad": [
+        -0.261799,
+        0.523599
+      ],
+      "controlRangeDeg": [
+        -15.0,
+        30.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "l_shoulder_aa",
+      "type": "position",
+      "joint": "l_shoulder_aa",
+      "kp": 395.0,
+      "controlRangeRad": [
+        -0.122173,
+        1.6057
+      ],
+      "controlRangeDeg": [
+        -7.0,
+        92.0
+      ],
+      "forceRange": [
+        -78.0,
+        78.0
+      ]
+    },
+    {
+      "name": "l_shoulder_ie",
+      "type": "position",
+      "joint": "l_shoulder_ie",
+      "kp": 436.0,
+      "controlRangeRad": [
+        -0.471239,
+        0.471239
+      ],
+      "controlRangeDeg": [
+        -27.0,
+        27.0
+      ],
+      "forceRange": [
+        -67.0,
+        67.0
+      ]
+    },
+    {
+      "name": "l_shoulder_fe",
+      "type": "position",
+      "joint": "l_shoulder_fe",
+      "kp": 214.0,
+      "controlRangeRad": [
+        -2.18166,
+        0.610865
+      ],
+      "controlRangeDeg": [
+        -125.0,
+        35.0
+      ],
+      "forceRange": [
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "name": "l_elbow_fe",
+      "type": "position",
+      "joint": "l_elbow_fe",
+      "kp": 200.0,
+      "controlRangeRad": [
+        -2.61799,
+        0.174533
+      ],
+      "controlRangeDeg": [
+        -150.0,
+        10.0
+      ],
+      "forceRange": [
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "name": "l_wrist_roll",
+      "type": "position",
+      "joint": "l_wrist_roll",
+      "kp": 47.0,
+      "controlRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "controlRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "forceRange": [
+        -10.6,
+        10.6
+      ]
+    },
+    {
+      "name": "l_wrist_yaw",
+      "type": "position",
+      "joint": "l_wrist_yaw",
+      "kp": 20.0,
+      "controlRangeRad": [
+        -0.785398,
+        0.785398
+      ],
+      "controlRangeDeg": [
+        -45.0,
+        45.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "l_wrist_pitch",
+      "type": "position",
+      "joint": "l_wrist_pitch",
+      "kp": 18.0,
+      "controlRangeRad": [
+        -0.837758,
+        1.67552
+      ],
+      "controlRangeDeg": [
+        -48.0,
+        96.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "r_shoulder_aa",
+      "type": "position",
+      "joint": "r_shoulder_aa",
+      "kp": 395.0,
+      "controlRangeRad": [
+        -1.6057,
+        0.122173
+      ],
+      "controlRangeDeg": [
+        -92.0,
+        7.0
+      ],
+      "forceRange": [
+        -78.0,
+        78.0
+      ]
+    },
+    {
+      "name": "r_shoulder_ie",
+      "type": "position",
+      "joint": "r_shoulder_ie",
+      "kp": 436.0,
+      "controlRangeRad": [
+        -0.471239,
+        0.471239
+      ],
+      "controlRangeDeg": [
+        -27.0,
+        27.0
+      ],
+      "forceRange": [
+        -67.0,
+        67.0
+      ]
+    },
+    {
+      "name": "r_shoulder_fe",
+      "type": "position",
+      "joint": "r_shoulder_fe",
+      "kp": 214.0,
+      "controlRangeRad": [
+        -2.18166,
+        0.610865
+      ],
+      "controlRangeDeg": [
+        -125.0,
+        35.0
+      ],
+      "forceRange": [
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "name": "r_elbow_fe",
+      "type": "position",
+      "joint": "r_elbow_fe",
+      "kp": 200.0,
+      "controlRangeRad": [
+        -2.61799,
+        0.174533
+      ],
+      "controlRangeDeg": [
+        -150.0,
+        10.0
+      ],
+      "forceRange": [
+        -114.0,
+        114.0
+      ]
+    },
+    {
+      "name": "r_wrist_roll",
+      "type": "position",
+      "joint": "r_wrist_roll",
+      "kp": 47.0,
+      "controlRangeRad": [
+        -1.65806,
+        1.65806
+      ],
+      "controlRangeDeg": [
+        -95.0,
+        95.0
+      ],
+      "forceRange": [
+        -10.6,
+        10.6
+      ]
+    },
+    {
+      "name": "r_wrist_yaw",
+      "type": "position",
+      "joint": "r_wrist_yaw",
+      "kp": 20.0,
+      "controlRangeRad": [
+        -0.785398,
+        0.785398
+      ],
+      "controlRangeDeg": [
+        -45.0,
+        45.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "r_wrist_pitch",
+      "type": "position",
+      "joint": "r_wrist_pitch",
+      "kp": 18.0,
+      "controlRangeRad": [
+        -1.67552,
+        0.837758
+      ],
+      "controlRangeDeg": [
+        -96.0,
+        48.0
+      ],
+      "forceRange": [
+        -34.2,
+        34.2
+      ]
+    },
+    {
+      "name": "l_hip_ie",
+      "type": "position",
+      "joint": "l_hip_ie",
+      "kp": 595.0,
+      "controlRangeRad": [
+        -0.567232,
+        1.09083
+      ],
+      "controlRangeDeg": [
+        -32.5,
+        62.5
+      ],
+      "forceRange": [
+        -120.0,
+        120.0
+      ]
+    },
+    {
+      "name": "l_hip_aa",
+      "type": "position",
+      "joint": "l_hip_aa",
+      "kp": 1880.0,
+      "controlRangeRad": [
+        -0.218166,
+        0.741765
+      ],
+      "controlRangeDeg": [
+        -12.5,
+        42.5
+      ],
+      "forceRange": [
+        -494.0,
+        494.0
+      ]
+    },
+    {
+      "name": "l_hip_fe",
+      "type": "position",
+      "joint": "l_hip_fe",
+      "kp": 1047.0,
+      "controlRangeRad": [
+        -1.85005,
+        0.476475
+      ],
+      "controlRangeDeg": [
+        -106.0,
+        27.3
+      ],
+      "forceRange": [
+        -342.0,
+        342.0
+      ]
+    },
+    {
+      "name": "l_knee_fe",
+      "type": "position",
+      "joint": "l_knee_fe",
+      "kp": 606.0,
+      "controlRangeRad": [
+        0.0,
+        2.61799
+      ],
+      "controlRangeDeg": [
+        0.0,
+        150.0
+      ],
+      "forceRange": [
+        -336.0,
+        336.0
+      ]
+    },
+    {
+      "name": "l_ankle_ie",
+      "type": "position",
+      "joint": "l_ankle_ie",
+      "kp": 420.0,
+      "controlRangeRad": [
+        -0.654498,
+        0.305433
+      ],
+      "controlRangeDeg": [
+        -37.5,
+        17.5
+      ],
+      "forceRange": [
+        -120.0,
+        120.0
+      ]
+    },
+    {
+      "name": "l_ankle_pd",
+      "type": "position",
+      "joint": "l_ankle_pd",
+      "kp": 882.0,
+      "controlRangeRad": [
+        -1.5708,
+        0.436332
+      ],
+      "controlRangeDeg": [
+        -90.0,
+        25.0
+      ],
+      "forceRange": [
+        -150.0,
+        150.0
+      ]
+    },
+    {
+      "name": "r_hip_ie",
+      "type": "position",
+      "joint": "r_hip_ie",
+      "kp": 595.0,
+      "controlRangeRad": [
+        -1.09083,
+        0.567232
+      ],
+      "controlRangeDeg": [
+        -62.5,
+        32.5
+      ],
+      "forceRange": [
+        -120.0,
+        120.0
+      ]
+    },
+    {
+      "name": "r_hip_aa",
+      "type": "position",
+      "joint": "r_hip_aa",
+      "kp": 1880.0,
+      "controlRangeRad": [
+        -0.741765,
+        0.218166
+      ],
+      "controlRangeDeg": [
+        -42.5,
+        12.5
+      ],
+      "forceRange": [
+        -494.0,
+        494.0
+      ]
+    },
+    {
+      "name": "r_hip_fe",
+      "type": "position",
+      "joint": "r_hip_fe",
+      "kp": 1047.0,
+      "controlRangeRad": [
+        -1.85005,
+        0.476475
+      ],
+      "controlRangeDeg": [
+        -106.0,
+        27.3
+      ],
+      "forceRange": [
+        -342.0,
+        342.0
+      ]
+    },
+    {
+      "name": "r_knee_fe",
+      "type": "position",
+      "joint": "r_knee_fe",
+      "kp": 606.0,
+      "controlRangeRad": [
+        0.0,
+        2.61799
+      ],
+      "controlRangeDeg": [
+        0.0,
+        150.0
+      ],
+      "forceRange": [
+        -336.0,
+        336.0
+      ]
+    },
+    {
+      "name": "r_ankle_ie",
+      "type": "position",
+      "joint": "r_ankle_ie",
+      "kp": 420.0,
+      "controlRangeRad": [
+        -0.305433,
+        0.654498
+      ],
+      "controlRangeDeg": [
+        -17.5,
+        37.5
+      ],
+      "forceRange": [
+        -120.0,
+        120.0
+      ]
+    },
+    {
+      "name": "r_ankle_pd",
+      "type": "position",
+      "joint": "r_ankle_pd",
+      "kp": 882.0,
+      "controlRangeRad": [
+        -1.5708,
+        0.436332
+      ],
+      "controlRangeDeg": [
+        -90.0,
+        25.0
+      ],
+      "forceRange": [
+        -150.0,
+        150.0
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "name": "base_link",
+      "path": "base_link",
+      "parent": null,
+      "position": [
+        0.0,
+        0.0,
+        1.0813
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "floating_base"
+      ],
+      "visuals": [
+        {
+          "name": "pelvis_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "pelvis_link",
+          "sourceFile": "pelvis_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_pelvis",
+          "position": [
+            -0.06,
+            0.0,
+            -0.08
+          ],
+          "quaternionWXYZ": [
+            0.707388,
+            0.706825,
+            0.0,
+            0.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.1,
+            0.09
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "torso_oak_d_pro_w_rear_frame_link",
+      "path": "base_link/torso_oak_d_pro_w_rear_frame_link",
+      "parent": "base_link",
+      "position": [
+        -0.164306,
+        5e-08,
+        0.0140886
+      ],
+      "bodyQuaternionWXYZ": [
+        0.8660187919269523,
+        0.0003981720960984088,
+        -0.5000108177761275,
+        0.0006896341146694078
+      ],
+      "joints": [],
+      "visuals": [],
+      "colliders": []
+    },
+    {
+      "name": "torso_oak_d_pro_w_front_frame_link",
+      "path": "base_link/torso_oak_d_pro_w_front_frame_link",
+      "parent": "base_link",
+      "position": [
+        0.087306,
+        -5e-08,
+        0.0480886
+      ],
+      "bodyQuaternionWXYZ": [
+        -3.923276206578244e-15,
+        0.5000010603626028,
+        -1.209313532060154e-14,
+        0.866024791582939
+      ],
+      "joints": [],
+      "visuals": [],
+      "colliders": []
+    },
+    {
+      "name": "torso_roll_link",
+      "path": "base_link/torso_roll_link",
+      "parent": "base_link",
+      "position": [
+        0.03,
+        0.0,
+        0.03125
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "torso_yaw"
+      ],
+      "visuals": [
+        {
+          "name": "torso_roll_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "torso_roll_link",
+          "sourceFile": "torso_roll_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "torso_pitch_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link",
+      "parent": "base_link/torso_roll_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "torso_roll"
+      ],
+      "visuals": [
+        {
+          "name": "torso_pitch_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "torso_pitch_link",
+          "sourceFile": "torso_pitch_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "torso_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "torso_pitch"
+      ],
+      "visuals": [
+        {
+          "name": "torso_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "torso_link",
+          "sourceFile": "torso_link.stl",
+          "materialClass": "visual_light"
+        },
+        {
+          "name": "neck_mount_fix_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "neck_mount_fix_link",
+          "sourceFile": "neck_mount_fix_link.stl",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "battery_mount_fix",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "battery_mount_fix",
+          "sourceFile": "battery_mount_fix.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_cylinder_torso",
+          "position": [
+            -0.045,
+            0.0,
+            0.2
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.16,
+            0.05
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "neck_yaw_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link",
+      "position": [
+        -0.0303298,
+        0.0,
+        0.32841
+      ],
+      "bodyQuaternionWXYZ": [
+        0.991445,
+        0.0,
+        0.130526,
+        0.0
+      ],
+      "joints": [
+        "neck_yaw"
+      ],
+      "visuals": [
+        {
+          "name": "neck_yaw_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "neck_yaw_link",
+          "sourceFile": "neck_yaw_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "neck_roll_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link",
+      "position": [
+        -0.025,
+        0.0,
+        0.2
+      ],
+      "bodyQuaternionWXYZ": [
+        1.32679e-06,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "joints": [
+        "neck_roll"
+      ],
+      "visuals": [],
+      "colliders": []
+    },
+    {
+      "name": "neck_pitch_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link/neck_pitch_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        1.17527e-06,
+        0.885799,
+        6.15724e-07,
+        -0.464069
+      ],
+      "joints": [
+        "neck_pitch"
+      ],
+      "visuals": [
+        {
+          "name": "afh_2_1_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.938794,
+            0.0,
+            0.344479,
+            0.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "afh_2_1_link",
+          "sourceFile": "afh_2_1_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_shoulder_aa_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link",
+      "position": [
+        -0.05,
+        0.2,
+        0.32
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_shoulder_aa"
+      ],
+      "visuals": [
+        {
+          "name": "l_shoulder_aa_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_shoulder_aa_link",
+          "sourceFile": "l_shoulder_aa_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_shoulder_ie_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_shoulder_ie"
+      ],
+      "visuals": [
+        {
+          "name": "l_shoulder_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_shoulder_ie_link",
+          "sourceFile": "l_shoulder_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_shoulder_fe_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link",
+      "position": [
+        0.0104822,
+        0.03912,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.991445,
+        0.0,
+        0.0,
+        -0.130526
+      ],
+      "joints": [
+        "l_shoulder_fe"
+      ],
+      "visuals": [
+        {
+          "name": "l_shoulder_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_shoulder_fe_link",
+          "sourceFile": "l_shoulder_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_l_arm_1",
+          "position": [
+            -0.005,
+            0.01,
+            -0.16
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.14
+          ],
+          "class": "collision",
+          "group": null
+        },
+        {
+          "name": "collision_capsule_body_l_arm_2",
+          "position": [
+            0.05,
+            0.005,
+            -0.125
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.055
+          ],
+          "class": "collision",
+          "group": null
+        },
+        {
+          "name": "collision_capsule_body_l_arm_3",
+          "position": [
+            -0.06,
+            0.0025,
+            -0.13
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.02
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "l_elbow_fe_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link",
+      "position": [
+        0.025,
+        0.0,
+        -0.315
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_elbow_fe"
+      ],
+      "visuals": [
+        {
+          "name": "l_elbow_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_elbow_fe_link",
+          "sourceFile": "l_elbow_fe_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_wrist_roll_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link",
+      "position": [
+        -0.04,
+        0.0,
+        -0.06
+      ],
+      "bodyQuaternionWXYZ": [
+        0.707105,
+        0.0,
+        0.0,
+        0.707108
+      ],
+      "joints": [
+        "l_wrist_roll"
+      ],
+      "visuals": [
+        {
+          "name": "l_wrist_roll_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_wrist_roll_link",
+          "sourceFile": "l_wrist_roll_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_cylinder_l_arm",
+          "position": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.04755,
+            0.1076
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "l_wrist_yaw_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link/l_wrist_yaw_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link",
+      "position": [
+        0.025,
+        0.0,
+        -0.2
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_wrist_yaw"
+      ],
+      "visuals": [
+        {
+          "name": "l_wrist_yaw_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_wrist_yaw_link",
+          "sourceFile": "l_wrist_yaw_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_wrist_pitch_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link/l_wrist_yaw_link/l_wrist_pitch_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/l_shoulder_aa_link/l_shoulder_ie_link/l_shoulder_fe_link/l_elbow_fe_link/l_wrist_roll_link/l_wrist_yaw_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.707105,
+        0.0,
+        0.0,
+        -0.707108
+      ],
+      "joints": [
+        "l_wrist_pitch"
+      ],
+      "visuals": [
+        {
+          "name": "l_wrist_pitch_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_wrist_pitch_link",
+          "sourceFile": "l_wrist_pitch_link.stl",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "wrist_adapter_mesh",
+          "position": [
+            0.0,
+            -0.0297676,
+            -0.0277946
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "wrist_adapter",
+          "sourceFile": "ability_hand/wrist_adapter.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "wrist_mesh",
+          "position": [
+            0.0,
+            -0.0343657,
+            -0.0392954
+          ],
+          "quaternionWXYZ": [
+            0.130526,
+            0.991445,
+            0.0,
+            0.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "wristmesh",
+          "sourceFile": "ability_hand/wristmesh.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "palm_mesh",
+          "position": [
+            0.0240477,
+            -0.0463856,
+            -0.0695448
+          ],
+          "quaternionWXYZ": [
+            0.00516808,
+            0.0439309,
+            0.130372,
+            0.990478
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "FB_palm_ref",
+          "sourceFile": "ability_hand/FB_palm_ref.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "index_mesh_1",
+          "position": [
+            0.0279216,
+            -0.0502244,
+            -0.134299
+          ],
+          "quaternionWXYZ": [
+            0.0355504,
+            -0.725304,
+            0.0429902,
+            0.686165
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "index_mesh_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.00654576,
+            -0.722842,
+            0.0735774,
+            0.687054
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                0.0296624,
+                -0.053984,
+                -0.172686
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                -45.0
+              ],
+              "rotationQuaternionXYZW": [
+                -0.0,
+                0.0,
+                0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "middle_mesh_1",
+          "position": [
+            0.00841718,
+            -0.0488804,
+            -0.137964
+          ],
+          "quaternionWXYZ": [
+            0.0114639,
+            -0.705931,
+            0.0210022,
+            0.707876
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "middle_mesh_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            -0.018436,
+            -0.704415,
+            0.0507911,
+            0.707729
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                0.00814998,
+                -0.0526507,
+                -0.176389
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                -45.0
+              ],
+              "rotationQuaternionXYZW": [
+                -0.0,
+                0.0,
+                0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "ring_mesh_1",
+          "position": [
+            -0.0117529,
+            -0.049354,
+            -0.135394
+          ],
+          "quaternionWXYZ": [
+            -0.0126044,
+            -0.685391,
+            -0.0036555,
+            0.728057
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "ring_mesh_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            -0.0433349,
+            -0.684934,
+            0.025288,
+            0.726875
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                -0.0139914,
+                -0.0531239,
+                -0.173755
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                -45.0
+              ],
+              "rotationQuaternionXYZW": [
+                -0.0,
+                0.0,
+                0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "pinky_mesh_1",
+          "position": [
+            -0.0308633,
+            -0.0509308,
+            -0.128792
+          ],
+          "quaternionWXYZ": [
+            -0.0350419,
+            -0.683018,
+            -0.0274385,
+            0.729045
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "pinky_mesh_2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            -0.0657942,
+            -0.683567,
+            0.00142601,
+            0.726915
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                -0.0330569,
+                -0.0546993,
+                -0.167156
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                -45.0
+              ],
+              "rotationQuaternionXYZW": [
+                -0.0,
+                0.0,
+                0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "thumb_mesh_1",
+          "position": [
+            0.0240477,
+            -0.0463856,
+            -0.0695448
+          ],
+          "quaternionWXYZ": [
+            -0.986553,
+            0.125649,
+            -0.0560269,
+            -0.0882391
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "thumb-F1",
+          "sourceFile": "ability_hand/thumb-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "thumb_mesh_2",
+          "position": [
+            0.0499644,
+            -0.0457352,
+            -0.0874305
+          ],
+          "quaternionWXYZ": [
+            0.500891,
+            -0.859176,
+            -0.0358978,
+            0.0981657
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "thumb-F2-left",
+          "sourceFile": "ability_hand/thumb-F2-left.STL",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_l_hand_plate",
+          "position": [
+            0.00749988,
+            -0.025,
+            -0.112
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "box",
+          "size": [
+            0.041,
+            0.02,
+            0.083
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_shoulder_aa_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link",
+      "position": [
+        -0.05,
+        -0.2,
+        0.32
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "r_shoulder_aa"
+      ],
+      "visuals": [
+        {
+          "name": "r_shoulder_aa_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_shoulder_aa_link",
+          "sourceFile": "r_shoulder_aa_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_shoulder_ie_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "r_shoulder_ie"
+      ],
+      "visuals": [
+        {
+          "name": "r_shoulder_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_shoulder_ie_link",
+          "sourceFile": "r_shoulder_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_shoulder_fe_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link",
+      "position": [
+        0.0104822,
+        -0.03912,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.991445,
+        0.0,
+        0.0,
+        0.130526
+      ],
+      "joints": [
+        "r_shoulder_fe"
+      ],
+      "visuals": [
+        {
+          "name": "r_shoulder_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_shoulder_fe_link",
+          "sourceFile": "r_shoulder_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_r_arm_1",
+          "position": [
+            -0.005,
+            -0.01,
+            -0.16
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.14
+          ],
+          "class": "collision",
+          "group": null
+        },
+        {
+          "name": "collision_capsule_body_r_arm_2",
+          "position": [
+            0.05,
+            -0.005,
+            -0.125
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.055
+          ],
+          "class": "collision",
+          "group": null
+        },
+        {
+          "name": "collision_capsule_body_r_arm_3",
+          "position": [
+            -0.06,
+            -0.0025,
+            -0.13
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.055,
+            0.02
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_elbow_fe_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link",
+      "position": [
+        0.025,
+        0.0,
+        -0.315
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "r_elbow_fe"
+      ],
+      "visuals": [
+        {
+          "name": "r_elbow_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_elbow_fe_link",
+          "sourceFile": "r_elbow_fe_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_wrist_roll_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link",
+      "position": [
+        -0.04,
+        0.0,
+        -0.06
+      ],
+      "bodyQuaternionWXYZ": [
+        0.707105,
+        0.0,
+        0.0,
+        -0.707108
+      ],
+      "joints": [
+        "r_wrist_roll"
+      ],
+      "visuals": [
+        {
+          "name": "r_wrist_roll_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_wrist_roll_link",
+          "sourceFile": "r_wrist_roll_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_cylinder_r_arm",
+          "position": [
+            0.0,
+            0.0,
+            -0.1
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.04755,
+            0.1076
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_wrist_yaw_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link/r_wrist_yaw_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link",
+      "position": [
+        0.025,
+        0.0,
+        -0.2
+      ],
+      "bodyQuaternionWXYZ": [
+        1.32679e-06,
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "joints": [
+        "r_wrist_yaw"
+      ],
+      "visuals": [
+        {
+          "name": "r_wrist_yaw_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_wrist_yaw_link",
+          "sourceFile": "r_wrist_yaw_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_wrist_pitch_link",
+      "path": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link/r_wrist_yaw_link/r_wrist_pitch_link",
+      "parent": "base_link/torso_roll_link/torso_pitch_link/torso_link/r_shoulder_aa_link/r_shoulder_ie_link/r_shoulder_fe_link/r_elbow_fe_link/r_wrist_roll_link/r_wrist_yaw_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.707105,
+        0.0,
+        0.0,
+        -0.707108
+      ],
+      "joints": [
+        "r_wrist_pitch"
+      ],
+      "visuals": [
+        {
+          "name": "r_wrist_pitch_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_wrist_pitch_link",
+          "sourceFile": "r_wrist_pitch_link.stl",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "wrist_adapter",
+          "position": [
+            0.0,
+            0.0297676,
+            -0.0277946
+          ],
+          "quaternionWXYZ": [
+            1.32679e-06,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "wrist_adapter",
+          "sourceFile": "ability_hand/wrist_adapter.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "wristmesh",
+          "position": [
+            1.22016e-08,
+            0.0343657,
+            -0.0392954
+          ],
+          "quaternionWXYZ": [
+            1.73181e-07,
+            1.31544e-06,
+            0.991445,
+            0.130526
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "wristmesh",
+          "sourceFile": "ability_hand/wristmesh.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "FB_palm_ref_MIR",
+          "position": [
+            0.0240477,
+            0.0463855,
+            -0.0695448
+          ],
+          "quaternionWXYZ": [
+            0.990478,
+            0.130372,
+            0.0439307,
+            0.00516677
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "FB_palm_ref_MIR",
+          "sourceFile": "ability_hand/FB_palm_ref_MIR.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F1",
+          "position": [
+            0.0279216,
+            0.0502243,
+            -0.134299
+          ],
+          "quaternionWXYZ": [
+            0.725304,
+            -0.0355495,
+            0.686165,
+            0.0429892
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.722842,
+            -0.00654484,
+            0.687054,
+            0.0735764
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                0.0296625,
+                0.053984,
+                -0.172686
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                45.0
+              ],
+              "rotationQuaternionXYZW": [
+                0.0,
+                -0.0,
+                -0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F1",
+          "position": [
+            0.00841723,
+            0.0488804,
+            -0.137964
+          ],
+          "quaternionWXYZ": [
+            0.705931,
+            -0.0114629,
+            0.707876,
+            0.0210013
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.704415,
+            0.018437,
+            0.707729,
+            0.0507901
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                0.00815005,
+                0.0526507,
+                -0.176389
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                45.0
+              ],
+              "rotationQuaternionXYZW": [
+                0.0,
+                -0.0,
+                -0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F1",
+          "position": [
+            -0.0117529,
+            0.0493541,
+            -0.135394
+          ],
+          "quaternionWXYZ": [
+            0.685391,
+            0.0126053,
+            0.728057,
+            -0.00365641
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.684934,
+            0.0433359,
+            0.726875,
+            0.0252871
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                -0.0139913,
+                0.053124,
+                -0.173755
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                45.0
+              ],
+              "rotationQuaternionXYZW": [
+                0.0,
+                -0.0,
+                -0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F1",
+          "position": [
+            -0.0308632,
+            0.0509308,
+            -0.128792
+          ],
+          "quaternionWXYZ": [
+            0.683018,
+            0.0350429,
+            0.729045,
+            -0.0274394
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "idx-F1",
+          "sourceFile": "ability_hand/idx-F1.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "idx-F2",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": [
+            0.683567,
+            0.0657951,
+            0.726915,
+            0.00142511
+          ],
+          "framePath": [
+            "unnamed MJCF frame"
+          ],
+          "frameChain": [
+            {
+              "name": "unnamed MJCF frame",
+              "position": [
+                -0.0330568,
+                0.0546993,
+                -0.167156
+              ],
+              "quaternionWXYZ": null,
+              "eulerZYXRad": [
+                0.0,
+                0.0,
+                45.0
+              ],
+              "rotationQuaternionXYZW": [
+                0.0,
+                -0.0,
+                -0.4871745124605095,
+                -0.8733046400935156
+              ]
+            }
+          ],
+          "mesh": "idx-F2",
+          "sourceFile": "ability_hand/idx-F2.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "thumb-F1-MIR",
+          "position": [
+            0.0240477,
+            0.0463855,
+            -0.0695448
+          ],
+          "quaternionWXYZ": [
+            -0.125649,
+            0.986553,
+            -0.0882404,
+            -0.0560268
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "thumb-F1-MIR",
+          "sourceFile": "ability_hand/thumb-F1-MIR.STL",
+          "materialClass": "visual_dark"
+        },
+        {
+          "name": "thumb-F2-right",
+          "position": [
+            0.0499644,
+            0.0457351,
+            -0.0874305
+          ],
+          "quaternionWXYZ": [
+            -0.859175,
+            0.500891,
+            -0.0981664,
+            0.0358989
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "thumb-F2-right",
+          "sourceFile": "ability_hand/thumb-F2-right.STL",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_r_hand_plate",
+          "position": [
+            0.00749988,
+            0.025,
+            -0.112
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "box",
+          "size": [
+            0.041,
+            0.02,
+            0.083
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "l_hip_ie_link",
+      "path": "base_link/l_hip_ie_link",
+      "parent": "base_link",
+      "position": [
+        -0.02,
+        0.11,
+        -0.16875
+      ],
+      "bodyQuaternionWXYZ": [
+        0.957662,
+        0.126078,
+        -0.256605,
+        0.0337826
+      ],
+      "joints": [
+        "l_hip_ie"
+      ],
+      "visuals": [
+        {
+          "name": "l_hip_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_hip_ie_link",
+          "sourceFile": "l_hip_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_hip_aa_link",
+      "path": "base_link/l_hip_ie_link/l_hip_aa_link",
+      "parent": "base_link/l_hip_ie_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_hip_aa"
+      ],
+      "visuals": [
+        {
+          "name": "l_hip_aa_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_hip_aa_link",
+          "sourceFile": "l_hip_aa_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_hip_fe_link",
+      "path": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link",
+      "parent": "base_link/l_hip_ie_link/l_hip_aa_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.957662,
+        -0.126079,
+        0.256605,
+        -0.0337828
+      ],
+      "joints": [
+        "l_hip_fe"
+      ],
+      "visuals": [
+        {
+          "name": "l_hip_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_hip_fe_link",
+          "sourceFile": "l_hip_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_l_thigh",
+          "position": [
+            0.0,
+            0.005,
+            -0.215
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.105,
+            0.1
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "l_knee_fe_link",
+      "path": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link",
+      "parent": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link",
+      "position": [
+        -0.05,
+        0.0,
+        -0.425
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "l_knee_fe"
+      ],
+      "visuals": [
+        {
+          "name": "l_knee_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_knee_fe_link",
+          "sourceFile": "l_knee_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_l_shin",
+          "position": [
+            0.0476,
+            0.0061,
+            -0.19
+          ],
+          "quaternionWXYZ": [
+            0.998048,
+            0.0,
+            0.0624593,
+            0.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.071,
+            0.15
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "l_ankle_ie_link",
+      "path": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link/l_ankle_ie_link",
+      "parent": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link",
+      "position": [
+        0.05,
+        0.0,
+        -0.425
+      ],
+      "bodyQuaternionWXYZ": [
+        0.987672,
+        0.0864102,
+        -0.130029,
+        0.0113761
+      ],
+      "joints": [
+        "l_ankle_ie"
+      ],
+      "visuals": [
+        {
+          "name": "l_ankle_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_ankle_ie_link",
+          "sourceFile": "l_ankle_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "l_foot_link",
+      "path": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link/l_ankle_ie_link/l_foot_link",
+      "parent": "base_link/l_hip_ie_link/l_hip_aa_link/l_hip_fe_link/l_knee_fe_link/l_ankle_ie_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.965926,
+        0.0,
+        0.258819,
+        0.0
+      ],
+      "joints": [
+        "l_ankle_pd"
+      ],
+      "visuals": [
+        {
+          "name": "l_foot_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "l_foot_link",
+          "sourceFile": "l_foot_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_l_sole",
+          "position": [
+            0.0646931,
+            -0.00550529,
+            -0.03843
+          ],
+          "quaternionWXYZ": [
+            0.987443,
+            -0.0797175,
+            -0.132426,
+            -0.0326442
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "type": "box",
+          "size": [
+            0.1,
+            0.0425,
+            0.009
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_hip_ie_link",
+      "path": "base_link/r_hip_ie_link",
+      "parent": "base_link",
+      "position": [
+        -0.02,
+        -0.11,
+        -0.16875
+      ],
+      "bodyQuaternionWXYZ": [
+        0.957662,
+        -0.126078,
+        -0.256605,
+        -0.0337826
+      ],
+      "joints": [
+        "r_hip_ie"
+      ],
+      "visuals": [
+        {
+          "name": "r_hip_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_hip_ie_link",
+          "sourceFile": "r_hip_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_hip_aa_link",
+      "path": "base_link/r_hip_ie_link/r_hip_aa_link",
+      "parent": "base_link/r_hip_ie_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "r_hip_aa"
+      ],
+      "visuals": [
+        {
+          "name": "r_hip_aa_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_hip_aa_link",
+          "sourceFile": "r_hip_aa_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_hip_fe_link",
+      "path": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link",
+      "parent": "base_link/r_hip_ie_link/r_hip_aa_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.957662,
+        0.126079,
+        0.256605,
+        0.0337828
+      ],
+      "joints": [
+        "r_hip_fe"
+      ],
+      "visuals": [
+        {
+          "name": "r_hip_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_hip_fe_link",
+          "sourceFile": "r_hip_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_r_thigh",
+          "position": [
+            0.0,
+            -0.005,
+            -0.215
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.105,
+            0.1
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_knee_fe_link",
+      "path": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link",
+      "parent": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link",
+      "position": [
+        -0.05,
+        0.0,
+        -0.425
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [
+        "r_knee_fe"
+      ],
+      "visuals": [
+        {
+          "name": "r_knee_fe_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_knee_fe_link",
+          "sourceFile": "r_knee_fe_link.stl",
+          "materialClass": "visual_light"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_capsule_body_r_shin",
+          "position": [
+            0.0476,
+            0.0061,
+            -0.19
+          ],
+          "quaternionWXYZ": [
+            0.998048,
+            0.0,
+            0.0624593,
+            0.0
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "type": "capsule",
+          "size": [
+            0.071,
+            0.15
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "r_ankle_ie_link",
+      "path": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link/r_ankle_ie_link",
+      "parent": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link",
+      "position": [
+        0.05,
+        0.0,
+        -0.425
+      ],
+      "bodyQuaternionWXYZ": [
+        0.987672,
+        -0.0864102,
+        -0.130029,
+        -0.0113761
+      ],
+      "joints": [
+        "r_ankle_ie"
+      ],
+      "visuals": [
+        {
+          "name": "r_ankle_ie_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_ankle_ie_link",
+          "sourceFile": "r_ankle_ie_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": []
+    },
+    {
+      "name": "r_foot_link",
+      "path": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link/r_ankle_ie_link/r_foot_link",
+      "parent": "base_link/r_hip_ie_link/r_hip_aa_link/r_hip_fe_link/r_knee_fe_link/r_ankle_ie_link",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.965926,
+        0.0,
+        0.258819,
+        0.0
+      ],
+      "joints": [
+        "r_ankle_pd"
+      ],
+      "visuals": [
+        {
+          "name": "r_foot_link",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternionWXYZ": null,
+          "framePath": [],
+          "frameChain": [],
+          "mesh": "r_foot_link",
+          "sourceFile": "r_foot_link.stl",
+          "materialClass": "visual_dark"
+        }
+      ],
+      "colliders": [
+        {
+          "name": "collision_r_sole",
+          "position": [
+            0.0646931,
+            0.00550529,
+            -0.03843
+          ],
+          "quaternionWXYZ": [
+            0.987443,
+            0.0797175,
+            -0.132426,
+            0.0326442
+          ],
+          "framePath": [],
+          "frameChain": [],
+          "type": "box",
+          "size": [
+            0.1,
+            0.0425,
+            0.009
+          ],
+          "class": "collision",
+          "group": null
+        }
+      ]
+    },
+    {
+      "name": "world_link",
+      "path": "world_link",
+      "parent": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bodyQuaternionWXYZ": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joints": [],
+      "visuals": [],
+      "colliders": []
+    }
+  ],
+  "sensors": [
+    {
+      "type": "framequat",
+      "name": "IMU-orientation",
+      "objtype": "site",
+      "objname": "imu"
+    },
+    {
+      "type": "gyro",
+      "name": "IMU-angular-velocity",
+      "site": "imu",
+      "noise": "5e-4",
+      "cutoff": "54.9"
+    },
+    {
+      "type": "accelerometer",
+      "name": "IMU-linear-acceleration",
+      "site": "imu",
+      "noise": "1e-4",
+      "cutoff": "157"
+    },
+    {
+      "type": "magnetometer",
+      "name": "IMU-magnetometer",
+      "site": "imu"
+    }
+  ],
+  "currentViewer": {
+    "file": "apollo-lab/viewer.js",
+    "liveJointAnimation": true,
+    "rendererLoop": "Updates motion.js joint poses from body-local source axes and ranges, alongside camera, selection, and armor presentation transforms.",
+    "currentExplodeGroups": [
+      {
+        "id": "head-neck",
+        "root": "neck_yaw_link",
+        "label": "头颈 / 传感总成",
+        "maxDistanceM": 0.27
+      },
+      {
+        "id": "torso",
+        "root": "torso_roll_link",
+        "label": "躯干 / 主驱动架",
+        "maxDistanceM": 0.23
+      },
+      {
+        "id": "pelvis",
+        "root": "base_link geometry:pelvis_link",
+        "label": "骨盆 / 基座网格",
+        "maxDistanceM": 0.18
+      },
+      {
+        "id": "left-arm",
+        "root": "l_shoulder_aa_link",
+        "label": "左肩至手部",
+        "maxDistanceM": 0.3
+      },
+      {
+        "id": "right-arm",
+        "root": "r_shoulder_aa_link",
+        "label": "右肩至手部",
+        "maxDistanceM": 0.3
+      },
+      {
+        "id": "left-leg",
+        "root": "l_hip_ie_link",
+        "label": "左髋至足部",
+        "maxDistanceM": 0.24
+      },
+      {
+        "id": "right-leg",
+        "root": "r_hip_ie_link",
+        "label": "右髋至足部",
+        "maxDistanceM": 0.24
+      }
+    ],
+    "explodeMotion": "Frame-rate-independent easing over the seven groups; per-group maximum offsets are shown above."
+  },
+  "animationImplementationNotes": [
+    "Bind joints[].bodyPath to the glTF node with mjcfNodeType=body and matching mjcfBodyPath. Do not bind a same-named visual wrapper.",
+    "Store the canonical node quaternion and angle; apply a local axis-angle delta for targetAngle - canonicalAngle. Keep the source body transform and the joint transform in the correct multiplication order.",
+    "Clamp target angles to positionRangeRad. Controls are target positions for position actuators, not measured motor telemetry.",
+    "The current glTF is a static display asset, not the MuJoCo simulation; a Three.js pose animation is kinematic and does not include balance, torque, contact, or collision solving.",
+    "The hand finger meshes are attached under the wrist-pitch assembly and have no separate position actuators in this 32-axis model."
+  ],
+  "explosionImplementationNotes": [
+    "The authored articulated links make useful subassembly roots: neck_yaw_link, torso_roll_link, l_shoulder_aa_link / r_shoulder_aa_link, l_hip_ie_link / r_hip_ie_link.",
+    "pelvis_link and battery_mount_fix are mesh geoms on base_link, not independent MJCF bodies; group them as chassis subcomponents only if the display contract makes that explicit.",
+    "battery_mount_fix is a mounting mesh; no actual battery STL is declared in this Apollo asset directory.",
+    "No silicon CPU/chip geometry is declared. Do not label an invented mesh as the real onboard computer.",
+    "Use a separate explode offset wrapper around each semantic assembly so the animation pose remains in its articulated local node. Restore exact wrapper transforms on reset."
+  ]
+}

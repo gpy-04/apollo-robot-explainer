@@ -59,7 +59,8 @@ const css=`
     @media(max-width:390px){.brand-mark{width:30px;height:30px}.brand strong{font-size:10px}.brand small{font-size:8px}.source-link{padding:5px 4px;font-size:8px}.chain-step{flex-direction:column;justify-content:center;gap:2px}.step-name{font-size:8px}.stage-tag{max-width:45%;overflow:hidden}.stage-tag b{overflow:hidden;text-overflow:ellipsis}.stage-actions .action{padding:6px 6px;font-size:8px}}
     @media(prefers-reduced-motion:reduce){#modelLoadState::before{animation:none}.explode-overlay,.cutaway-cinematic,.cutaway-letterbox,.cutaway-title,.cutaway-source{transition:none}.cutaway-scan{animation:none!important}.cutaway-cinematic.is-active .cutaway-letterbox{transform:scaleY(1)}}
   `;
-html=html.replace('</style>',css+'\n  </style>');
+const motionCss=await fs.readFile(path.join(root,'apollo-lab','motion.css'),'utf8');
+html=html.replace('</style>',css+'\n'+motionCss+'\n  </style>');
 html=html.replace('<title>Apollo 机器人探索实验室</title>','<title>Apollo · 官方人形机器人交互结构模型</title>');
 html=html.replace(/<script>[\s\S]*?<\/script>/,'');
 const build=await esbuild.build({entryPoints:[path.join(path.dirname(fileURLToPath(import.meta.url)),'viewer.js')],bundle:true,minify:true,format:'iife',platform:'browser',target:'es2022',write:false,nodePaths:[dependencies],legalComments:'none'});
@@ -74,6 +75,7 @@ if(closeBody<0)throw Error('Cannot find the page body close tag.');
 html=html.slice(0,closeBody)+script+html.slice(closeBody);
 html=html.replace(/^[ \t]+$/gm,'');
 await fs.writeFile(page,html,'utf8');
+await fs.writeFile(path.join(root,'index.html'),html,'utf8');
 const gzip=gzipSync(Buffer.from(html),{level:9});
 console.log(JSON.stringify({page,standalone:true,models:'Apptronik Apollo Menagerie original STL geometry × '+gltfMeshCount(build.outputFiles[0].text),modelMegabytes:(archive.length/1e6).toFixed(2),htmlMegabytes:(Buffer.byteLength(html)/1e6).toFixed(2),viewerBundleKilobytes:Math.round(Buffer.byteLength(viewerBundle)/1024),offlineArchive:'embedded compressed glb',gzipPageMegabytes:(gzip.length/1e6).toFixed(2)}));
 
